@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07050D" />
+  <title>PJK — Nocta Anye · 暗夜</title>
+  <meta
+    name="description"
+    content="PJK — визуальная новелла в разработке от Nocta Anye (暗夜). Единая кодовая база для ПК и Android, авторский звук, кастомные шейдеры и интерактивные механики."
+  />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://noctaanye.xyz/" />
+  <meta property="og:title" content="PJK — Nocta Anye · 暗夜" />
+  <meta
+    property="og:description"
+    content="Визуальная новелла в разработке от Nocta Anye (暗夜). Единая сборка для ПК и Android, 100+ аудиоассетов, шейдеры и система достижений."
+  />
+  <meta property="og:site_name" content="Nocta Anye" />
+
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip">Перейти к содержимому</a>
+
+  <!-- Ambient nocturnal atmosphere -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="orb orb--primary"></div>
+    <div class="orb orb--secondary"></div>
+    <div class="orb orb--accent"></div>
+    <div class="grain-overlay"></div>
+  </div>
+  <canvas id="twilight-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Nocta Anye">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path
+              d="M14.5 3.8a8.6 8.6 0 1 0 5.7 14.9A7 7 0 0 1 14.5 3.8Z"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+        <span class="brand-name">Nocta Anye</span>
+        <span class="brand-sep" aria-hidden="true">·</span>
+        <span class="brand-kanji" lang="zh-Hans">暗夜</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Основная навигация" data-i18n-aria="nav.aria">
+        <a href="#about" class="nav-link" data-i18n="nav.about">О проекте</a>
+        <a href="#features" class="nav-link" data-i18n="nav.features">Особенности</a>
+
+        <div class="lang-switch" role="group" aria-label="Выбор языка" data-i18n-aria="lang.aria">
+          <button
+            type="button"
+            class="lang-btn is-active"
+            data-lang-btn="ru"
+            aria-pressed="true"
+          >RU</button>
+          <button
+            type="button"
+            class="lang-btn"
+            data-lang-btn="en"
+            aria-pressed="false"
+          >EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="top">
+      <div class="container hero-inner">
+        <div class="status-pill reveal" data-delay="0">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-i18n="hero.badge">В разработке · ПК и Android</span>
+        </div>
+
+        <div class="hero-eyebrow reveal" data-delay="80">
+          <span data-i18n="hero.eyebrow">Визуальная новелла · Ren'Py 8</span>
+        </div>
+
+        <h1 class="hero-title reveal" data-delay="140">
+          <span class="hero-title-glow" aria-hidden="true">PJK</span>
+          <span class="hero-title-text">PJK</span>
+        </h1>
+
+        <p class="hero-lead reveal" data-delay="220" data-i18n="hero.lead">
+          Авторская история на стыке атмосферного повествования и интерактивных систем.
+          Единая кодовая база под десктоп и мобильные устройства, выверенный звук и кастомный движок без единого спойлера.
+        </p>
+
+        <div class="hero-actions reveal" data-delay="300">
+          <a href="#about" class="btn-primary">
+            <span data-i18n="hero.cta">Узнать о проекте</span>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path
+                d="M10 4.5v11m0 0-4.5-4.5M10 15.5l4.5-4.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+          <span class="hero-signature">
+            <span data-i18n="hero.by">от</span>
+            <strong>Nocta Anye</strong>
+            <span class="brand-kanji" lang="zh-Hans">暗夜</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="metrics-section" id="about" aria-label="Масштаб проекта" data-i18n-aria="metrics.aria">
+      <div class="container">
+        <div class="metrics-intro reveal" data-delay="0">
+          <span class="section-kicker" data-i18n="about.kicker">01 / О проекте</span>
+          <p class="section-summary" data-i18n="about.summary">
+            PJK создаётся как цельный кроссплатформенный проект: сценарий, оригинальная звуковая среда и нестандартные игровые механики собираются в единую систему с вниманием к деталям интерфейса на каждом экране.
+          </p>
+        </div>
+
+        <div class="metrics-grid">
+          <article class="metric-card reveal" data-delay="60">
+            <div class="metric-value" data-count-target="8200" data-count-suffix="+" data-format="space">8 200+</div>
+            <div class="metric-label" data-i18n="metrics.lines">Строк сценария и логики</div>
+          </article>
+
+          <article class="metric-card reveal" data-delay="120">
+            <div class="metric-value" data-count-target="100" data-count-suffix="+">100+</div>
+            <div class="metric-label" data-i18n="metrics.audio">Мастерированных аудиоассетов</div>
+          </article>
+
+          <article class="metric-card reveal" data-delay="180">
+            <div class="metric-value" data-count-target="18">18</div>
+            <div class="metric-label" data-i18n="metrics.achievements">Сюжетных и скрытых достижений</div>
+          </article>
+
+          <article class="metric-card reveal" data-delay="240">
+            <div class="metric-value" data-count-target="2">2</div>
+            <div class="metric-label" data-i18n="metrics.platforms">Целевые платформы: ПК и Android</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="features-section" id="features">
+      <div class="container">
+        <header class="section-header reveal" data-delay="0">
+          <span class="section-kicker" data-i18n="features.kicker">02 / Архитектура и фичи</span>
+          <h2 class="section-title" data-i18n="features.title">Техническая сторона новеллы</h2>
+          <p class="section-subtitle" data-i18n="features.subtitle">
+            Всё, что формирует ритм и тактильность PJK — без раскрытия сюжета, персонажей и развилок.
+          </p>
+        </header>
+
+        <div class="bento-grid">
+          <article class="feature-card feature-card--wide reveal" data-delay="60">
+            <div class="feature-head">
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="4" width="13" height="10" rx="2" stroke="currentColor" stroke-width="1.5" />
+                  <path d="M7 18h5M9.5 14v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                  <rect x="15" y="9" width="6" height="11" rx="1.5" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+              </span>
+              <span class="feature-tag">PC · ANDROID · GLES</span>
+            </div>
+            <h3 class="feature-title" data-i18n="f1.title">Единая кодовая база под ПК и Android</h3>
+            <p class="feature-desc" data-i18n="f1.desc">
+              Альбомный интерфейс 1920×1080 адаптирован как под мышь и клавиатуру, так и под сенсорное управление. Шейдеры оптимизированы под OpenGL ES, а графика интерфейса синхронизируется между десктопным и мобильным билдами.
+            </p>
+          </article>
+
+          <article class="feature-card reveal" data-delay="120">
+            <div class="feature-head">
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M4 13v-2m4 5V8m4 9V5m4 11V8m4 5v-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+              </span>
+              <span class="feature-tag">-16 / -24 LUFS</span>
+            </div>
+            <h3 class="feature-title" data-i18n="f2.title">Единый звуковой пайплайн</h3>
+            <p class="feature-desc" data-i18n="f2.desc">
+              Более сотни звуковых эффектов, бесшовных эмбиентов и музыкальных тем сведены по единому стандарту громкости для ровной и глубокой звуковой сцены.
+            </p>
+          </article>
+
+          <article class="feature-card reveal" data-delay="160">
+            <div class="feature-head">
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <span class="feature-tag">CUSTOM SYSTEMS</span>
+            </div>
+            <h3 class="feature-title" data-i18n="f3.title">Интерактивные механики и шейдеры</h3>
+            <p class="feature-desc" data-i18n="f3.desc">
+              Помимо классического чтения, в новеллу вплетены 2D-физика, нестандартные мини-игры, динамические текстовые эффекты, визуальные трансформации интерфейса и управление откатом времени.
+            </p>
+          </article>
+
+          <article class="feature-card reveal" data-delay="200">
+            <div class="feature-head">
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M8 21h8m-4-4v4m-5-9a5 5 0 0 1 10 0v2a5 5 0 0 1-10 0v-2Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                  <path d="M7 7H5a2 2 0 0 0-2 2v1a3 3 0 0 0 3 3h1m10-6h2a2 2 0 0 1 2 2v1a3 3 0 0 1-3 3h-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+              </span>
+              <span class="feature-tag">18 AWARDS</span>
+            </div>
+            <h3 class="feature-title" data-i18n="f4.title">Встроенная система достижений</h3>
+            <p class="feature-desc" data-i18n="f4.desc">
+              Собственная система оверлей-уведомлений с очередью тостов, отдельной звуковой дорожкой, историей открытий с отметками времени и экраном прогресса.
+            </p>
+          </article>
+
+          <article class="feature-card reveal" data-delay="240">
+            <div class="feature-head">
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5" />
+                  <path d="M8.5 14.5c2-1.2 5-1.2 7 0M9.5 10.5h.01M14.5 10.5h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                </svg>
+              </span>
+              <span class="feature-tag">NATIVE IPC</span>
+            </div>
+            <h3 class="feature-title" data-i18n="f5.title">Асинхронный Discord Rich Presence</h3>
+            <p class="feature-desc" data-i18n="f5.desc">
+              Нативная интеграция на базе IPC без сторонних зависимостей: работает в фоновом потоке на ПК, динамически отражает текущий этап и полностью изолирована от мобильной сборки.
+            </p>
+          </article>
+
+          <article class="feature-card feature-card--wide reveal" data-delay="280">
+            <div class="feature-head">
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 6v6l4 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+              </span>
+              <span class="feature-tag" data-i18n="f6.tag">ACTIVE STAGE</span>
+            </div>
+            <h3 class="feature-title" data-i18n="f6.title">Текущий фокус разработки</h3>
+            <p class="feature-desc" data-i18n="f6.desc">
+              Каркас сценария, звуковая архитектура, встроенные инструменты плейтеста и ключевые системы уже работают. Сейчас фокус смещён на замену временных фонов и спрайтов финальным артом, полировку баланса и подготовку тестовой Android-сборки.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-title">Nocta Anye</span>
+        <span class="brand-sep" aria-hidden="true">·</span>
+        <span class="brand-kanji" lang="zh-Hans">暗夜</span>
+        <span class="footer-domain">noctaanye.xyz</span>
+      </div>
+
+      <div class="footer-meta">
+        <a
+          href="https://github.com/MrMostliker"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link"
+          data-github-link
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>GitHub</span>
+        </a>
+        <span class="footer-copy">© 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./script.js"></script>
+</body>
+</html>
