@@ -7,7 +7,7 @@
   <title>PJK — Nocta Anye · 暗夜</title>
   <meta
     name="description"
-    content="PJK — визуальная новелла в разработке от Nocta Anye (暗夜). Единая кодовая база для ПК и Android, авторский звук, кастомные шейдеры и интерактивные механики."
+    content="PJK — визуальная новелла в разработке от Nocta Anye (暗夜). От завода в Венгрии до крестового похода по Коцубынии: 17 500+ строк, 11 концовок, 18 достижений, ПК и Android."
   />
 
   <meta property="og:type" content="website" />
@@ -15,15 +15,26 @@
   <meta property="og:title" content="PJK — Nocta Anye · 暗夜" />
   <meta
     property="og:description"
-    content="Визуальная новелла в разработке от Nocta Anye (暗夜). Единая сборка для ПК и Android, 100+ аудиоассетов, шейдеры и система достижений."
+    content="Визуальная новелла в разработке от Nocta Anye (暗夜). Единая кодовая база под ПК и Android, сведённый саундтрек без АП, 100+ аудиоассетов, шейдеры и система достижений."
   />
+  <meta property="og:image" content="https://noctaanye.xyz/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:site_name" content="Nocta Anye" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PJK — Nocta Anye · 暗夜" />
+  <meta
+    name="twitter:description"
+    content="Визуальная новелла в разработке от Nocta Anye (暗夜). Единая сборка для ПК и Android."
+  />
+  <meta name="twitter:image" content="https://noctaanye.xyz/assets/og-image.png" />
 
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;500&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./styles.css" />
@@ -42,26 +53,55 @@
 
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Nocta Anye">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none">
-            <path
-              d="M14.5 3.8a8.6 8.6 0 1 0 5.7 14.9A7 7 0 0 1 14.5 3.8Z"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-        </span>
-        <span class="brand-name">Nocta Anye</span>
-        <span class="brand-sep" aria-hidden="true">·</span>
-        <span class="brand-kanji" lang="zh-Hans">暗夜</span>
-      </a>
+      <div class="brand-wrap">
+        <button
+          type="button"
+          class="brand-moon-btn"
+          id="moon-trigger"
+          aria-label="Ночной знак Nocta Anye"
+          data-i18n-aria="brand.moonAria"
+        >
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M14.5 3.8a8.6 8.6 0 1 0 5.7 14.9A7 7 0 0 1 14.5 3.8Z"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+        </button>
+        <a href="#top" class="brand" aria-label="Nocta Anye">
+          <span class="brand-name">Nocta Anye</span>
+          <span class="brand-sep" aria-hidden="true">·</span>
+          <span class="brand-kanji" lang="zh-Hans">暗夜</span>
+        </a>
+      </div>
 
       <nav class="header-nav" aria-label="Основная навигация" data-i18n-aria="nav.aria">
-        <a href="#about" class="nav-link" data-i18n="nav.about">О проекте</a>
-        <a href="#features" class="nav-link" data-i18n="nav.features">Особенности</a>
+        <a href="#story" class="nav-link" data-i18n="nav.story">История</a>
+        <a href="#cast" class="nav-link" data-i18n="nav.cast">Компания</a>
+        <a href="#features" class="nav-link" data-i18n="nav.features">Системы</a>
+        <a href="#progress" class="nav-link" data-i18n="nav.progress">Прогресс</a>
+        <a href="#playtest" class="nav-link" data-i18n="nav.playtest">Плейтест</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="header-audio-pill"
+          id="header-audio-btn"
+          aria-pressed="false"
+          aria-label="Включить или поставить на паузу музыку"
+          data-i18n-aria="audio.headerAria"
+        >
+          <span class="audio-eq" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span class="header-audio-label" data-i18n="audio.headerLabel">Звук</span>
+        </button>
 
         <div class="lang-switch" role="group" aria-label="Выбор языка" data-i18n-aria="lang.aria">
           <button
@@ -77,146 +117,352 @@
             aria-pressed="false"
           >EN</button>
         </div>
-      </nav>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Открыть меню"
+          data-i18n-aria="nav.toggleAria"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#story" class="mobile-nav-link" data-i18n="nav.story">История</a>
+        <a href="#cast" class="mobile-nav-link" data-i18n="nav.cast">Компания</a>
+        <a href="#features" class="mobile-nav-link" data-i18n="nav.features">Системы</a>
+        <a href="#progress" class="mobile-nav-link" data-i18n="nav.progress">Прогресс</a>
+        <a href="#playtest" class="mobile-nav-link" data-i18n="nav.playtest">Плейтест</a>
+        <a href="#audio" class="mobile-nav-link" data-i18n="nav.audio">Звуковая комната</a>
+      </div>
+    </div>
+
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="main-content">
+    <!-- SECTION 0: HERO -->
     <section class="hero" id="top">
-      <div class="container hero-inner">
-        <div class="status-pill reveal" data-delay="0">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span data-i18n="hero.badge">В разработке · ПК и Android</span>
-        </div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-pill reveal" data-delay="0">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.badge">В разработке · ПК и Android</span>
+          </div>
 
-        <div class="hero-eyebrow reveal" data-delay="80">
-          <span data-i18n="hero.eyebrow">Визуальная новелла · Ren'Py 8</span>
-        </div>
+          <div class="hero-eyebrow reveal" data-delay="60">
+            <span data-i18n="hero.eyebrow">ВИЗУАЛЬНАЯ НОВЕЛЛА · REN'PY 8.5 · КОЦЫК &amp; ЧЕРНИГОВ</span>
+          </div>
 
-        <h1 class="hero-title reveal" data-delay="140">
-          <span class="hero-title-glow" aria-hidden="true">PJK</span>
-          <span class="hero-title-text">PJK</span>
-        </h1>
+          <h1 class="hero-title reveal" data-delay="120">
+            <span class="hero-title-glow" aria-hidden="true">PJK</span>
+            <span class="hero-title-text">PJK</span>
+          </h1>
 
-        <p class="hero-lead reveal" data-delay="220" data-i18n="hero.lead">
-          Авторская история на стыке атмосферного повествования и интерактивных систем.
-          Единая кодовая база под десктоп и мобильные устройства, выверенный звук и кастомный движок без единого спойлера.
-        </p>
+          <p class="hero-tagline reveal" data-delay="170" data-i18n="hero.tagline">
+            От сломанного станка в Венгрии до крестового похода по Коцубынии
+          </p>
 
-        <div class="hero-actions reveal" data-delay="300">
-          <a href="#about" class="btn-primary">
-            <span data-i18n="hero.cta">Узнать о проекте</span>
-            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-              <path
-                d="M10 4.5v11m0 0-4.5-4.5M10 15.5l4.5-4.5"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </a>
-          <span class="hero-signature">
+          <p class="hero-lead reveal" data-delay="220" data-i18n="hero.lead">
+            История компании из Коцыка на стыке атмосферного slice-of-life, суржика, абсурда и внезапной тревоги. Сделана в шутку для друзей — но на серьёзном кроссплатформенном движке и без единого спойлера.
+          </p>
+
+          <div class="hero-actions reveal" data-delay="270">
+            <a href="#story" class="btn-primary">
+              <span data-i18n="hero.ctaPrimary">Завязка и мир</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+
+            <button type="button" class="btn-ghost" id="hero-play-btn">
+              <span class="btn-play-icon" aria-hidden="true">▶</span>
+              <span data-i18n="hero.ctaAudio">Слушать тему</span>
+            </button>
+          </div>
+
+          <p class="hero-author reveal" data-delay="310">
             <span data-i18n="hero.by">от</span>
-            <strong>Nocta Anye</strong>
-            <span class="brand-kanji" lang="zh-Hans">暗夜</span>
-          </span>
+            <span class="hero-author-name">Nocta Anye · <span lang="zh-Hans">暗夜</span></span>
+          </p>
+        </div>
+
+        <div class="hero-visual reveal" data-delay="160">
+          <div class="crest-stage">
+            <div class="crest-halo" aria-hidden="true"></div>
+            <svg class="crest-rings" viewBox="0 0 420 420" fill="none" aria-hidden="true">
+              <circle cx="210" cy="210" r="196" stroke="url(#ringGradA)" stroke-width="1" stroke-dasharray="6 10" />
+              <circle cx="210" cy="210" r="162" stroke="url(#ringGradB)" stroke-width="1" opacity="0.65" />
+              <defs>
+                <linearGradient id="ringGradA" x1="20" y1="20" x2="400" y2="400" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#C4B5FD" stop-opacity="0.45" />
+                  <stop offset="50%" stop-color="#D4A574" stop-opacity="0.28" />
+                  <stop offset="100%" stop-color="#7C3AED" stop-opacity="0.1" />
+                </linearGradient>
+                <linearGradient id="ringGradB" x1="60" y1="360" x2="360" y2="60" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#D4A574" stop-opacity="0.4" />
+                  <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.2" />
+                </linearGradient>
+              </defs>
+            </svg>
+
+            <button
+              type="button"
+              class="crest-trigger"
+              id="crest-trigger"
+              aria-label="Герб PJK"
+              data-i18n-aria="hero.crestAria"
+            >
+              <img
+                src="./assets/img/pjk-logo.webp"
+                alt="Герб PJK"
+                class="crest-image"
+                width="320"
+                height="320"
+              />
+            </button>
+
+            <div class="genre-chips" aria-hidden="true">
+              <span class="genre-chip" data-i18n="hero.chip1">Абсурд</span>
+              <span class="genre-chip" data-i18n="hero.chip2">Slice of Life</span>
+              <span class="genre-chip" data-i18n="hero.chip3">Хоррор?</span>
+              <span class="genre-chip genre-chip--bronze" data-i18n="hero.chip4">11 концовок</span>
+            </div>
+
+            <div class="discord-ping-card">
+              <div class="discord-ping-head">
+                <span class="discord-ping-dot" aria-hidden="true"></span>
+                <span class="discord-ping-handle">@Kargromagro</span>
+                <span class="discord-ping-time">02:14</span>
+              </div>
+              <p class="discord-ping-msg" data-i18n="hero.ping">
+                <span class="discord-mention">@everyone</span> кто идёт крестовым походом по коцубынии?
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="metrics-section" id="about" aria-label="Масштаб проекта" data-i18n-aria="metrics.aria">
+    <!-- SECTION 1: STORY & WORLD -->
+    <section class="section" id="story">
       <div class="container">
-        <div class="metrics-intro reveal" data-delay="0">
-          <span class="section-kicker" data-i18n="about.kicker">01 / О проекте</span>
-          <p class="section-summary" data-i18n="about.summary">
-            PJK создаётся как цельный кроссплатформенный проект: сценарий, оригинальная звуковая среда и нестандартные игровые механики собираются в единую систему с вниманием к деталям интерфейса на каждом экране.
+        <div class="section-header reveal">
+          <div class="section-eyebrow" data-i18n="story.eyebrow">01 / ЗАВЯЗКА И МИР</div>
+          <h2 class="section-title" data-i18n="story.title">Обычный вторник, один Snickers и дорога в Коцык</h2>
+          <p class="section-subtitle" data-i18n="story.subtitle">
+            Всё начинается как бытовая драмеди без перспектив, а дальше ветвится между ностальгией, локальными мемами, трагедией и комедией.
           </p>
         </div>
 
+        <div class="prologue-grid">
+          <article class="glass-card prologue-card reveal" data-delay="40">
+            <div class="prologue-step">01 · <span data-i18n="story.s1.tag">Завод в Венгрии</span></div>
+            <h3 class="prologue-title" data-i18n="story.s1.title">Роковой батончик у станка</h3>
+            <p class="prologue-desc" data-i18n="story.s1.desc">
+              Влад батрачит в венгерской глубинке, пока коллега не угощает его тем самым Snickers. Дикая аллергия на арахис, сорванный аварийный рычаг, космический штраф — и статус персоны нон грата в ЕС.
+            </p>
+          </article>
+
+          <article class="glass-card prologue-card reveal" data-delay="100">
+            <div class="prologue-step">02 · <span data-i18n="story.s2.tag">Фура и Discord</span></div>
+            <h3 class="prologue-title" data-i18n="story.s2.title">Побег домой и ночной пинг</h3>
+            <p class="prologue-desc" data-i18n="story.s2.desc">
+              Обратная дорога через границу без денег и плана на жизнь. В самый пустой момент телефон взрывается уведомлением из голосовых каналов — тех самых, с кем знаком только по микрофону.
+            </p>
+          </article>
+
+          <article class="glass-card prologue-card reveal" data-delay="160">
+            <div class="prologue-step">03 · <span data-i18n="story.s3.tag">Михайло-Коцюбинское</span></div>
+            <h3 class="prologue-title" data-i18n="story.s3.title">Остановка у SPAR в Коцыке</h3>
+            <p class="prologue-desc" data-i18n="story.s3.desc">
+              Хрущёвки, маршрутка, пригород Чернигова и первые встречи вживую. Два голосовых канала зовут к себе — и от одного клика зависит, чем обернётся эта ночь.
+            </p>
+          </article>
+        </div>
+
+        <!-- Interactive Discord Channel Fork -->
+        <div class="fork-box glass-card reveal" data-delay="180">
+          <div class="fork-head">
+            <div>
+              <span class="fork-kicker" data-i18n="fork.kicker">РАЗВИЛКА В DISCORD</span>
+              <h3 class="fork-title" data-i18n="fork.title">Выбери голосовой канал</h3>
+            </div>
+            <div class="fork-tabs" role="tablist" aria-label="Каналы Discord" data-i18n-aria="fork.tabsAria">
+              <button
+                type="button"
+                class="fork-tab is-active"
+                role="tab"
+                id="tab-top"
+                aria-selected="true"
+                aria-controls="fork-panel"
+                data-channel="top"
+              >
+                <span class="voice-icon" aria-hidden="true">🔊</span>
+                <span data-i18n="fork.top.tab">Дрочильня короля</span>
+              </button>
+              <button
+                type="button"
+                class="fork-tab"
+                role="tab"
+                id="tab-bottom"
+                aria-selected="false"
+                aria-controls="fork-panel"
+                data-channel="bottom"
+              >
+                <span class="voice-icon" aria-hidden="true">🔊</span>
+                <span data-i18n="fork.bottom.tab">Гоблинская пещера</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="fork-panel" id="fork-panel" role="tabpanel" aria-live="polite"></div>
+        </div>
+
+        <!-- Metrics Grid -->
         <div class="metrics-grid">
-          <article class="metric-card reveal" data-delay="60">
-            <div class="metric-value" data-count-target="8200" data-count-suffix="+" data-format="space">8 200+</div>
-            <div class="metric-label" data-i18n="metrics.lines">Строк сценария и логики</div>
+          <article class="metric-card reveal" data-delay="40">
+            <div class="metric-value" data-count-target="17500" data-count-suffix="+" data-format="space">17 500+</div>
+            <div class="metric-label" data-i18n="metrics.m1">Строк сценария и кода (29 .rpy)</div>
           </article>
 
-          <article class="metric-card reveal" data-delay="120">
-            <div class="metric-value" data-count-target="100" data-count-suffix="+">100+</div>
-            <div class="metric-label" data-i18n="metrics.audio">Мастерированных аудиоассетов</div>
+          <article class="metric-card reveal" data-delay="100">
+            <div class="metric-value" data-count-target="100" data-count-suffix="+" data-format="plain">100+</div>
+            <div class="metric-label" data-i18n="metrics.m2">Сведённых аудиоассетов (-16 / -24 LUFS)</div>
           </article>
 
-          <article class="metric-card reveal" data-delay="180">
-            <div class="metric-value" data-count-target="18">18</div>
-            <div class="metric-label" data-i18n="metrics.achievements">Сюжетных и скрытых достижений</div>
+          <article class="metric-card reveal" data-delay="160">
+            <div class="metric-value" data-count-target="11" data-count-suffix="" data-format="plain">11</div>
+            <div class="metric-label" data-i18n="metrics.m3">Концовок и 18 достижений (4 скрытых)</div>
           </article>
 
-          <article class="metric-card reveal" data-delay="240">
-            <div class="metric-value" data-count-target="2">2</div>
-            <div class="metric-label" data-i18n="metrics.platforms">Целевые платформы: ПК и Android</div>
+          <article class="metric-card reveal" data-delay="220">
+            <div class="metric-value" data-count-target="2" data-count-suffix="" data-format="plain">2</div>
+            <div class="metric-label" data-i18n="metrics.m4">Платформы в одной базе: ПК и Android</div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="features-section" id="features">
+    <!-- SECTION 2: CAST DOSSIERS -->
+    <section class="section" id="cast">
       <div class="container">
-        <header class="section-header reveal" data-delay="0">
-          <span class="section-kicker" data-i18n="features.kicker">02 / Архитектура и фичи</span>
-          <h2 class="section-title" data-i18n="features.title">Техническая сторона новеллы</h2>
-          <p class="section-subtitle" data-i18n="features.subtitle">
-            Всё, что формирует ритм и тактильность PJK — без раскрытия сюжета, персонажей и развилок.
+        <div class="section-header reveal">
+          <div class="section-eyebrow" data-i18n="cast.eyebrow">02 / КОМПАНИЯ</div>
+          <h2 class="section-title" data-i18n="cast.title">Те, кого ты раньше слышал только в Discord</h2>
+          <p class="section-subtitle" data-i18n="cast.subtitle">
+            Бесспойлерные досье ключевых лиц с готовыми игровыми спрайтами. У некоторых образ ещё дорисовывается — но характеры давно вписаны в код.
           </p>
-        </header>
+        </div>
+
+        <div class="cast-filters reveal" role="group" aria-label="Фильтр персонажей" data-i18n-aria="cast.filterAria">
+          <button type="button" class="filter-pill is-active" data-cast-filter="all" data-i18n="cast.filter.all">Все</button>
+          <button type="button" class="filter-pill" data-cast-filter="top" data-i18n="cast.filter.top">Верхний канал</button>
+          <button type="button" class="filter-pill" data-cast-filter="bottom" data-i18n="cast.filter.bottom">Нижний канал</button>
+          <button type="button" class="filter-pill" data-cast-filter="other" data-i18n="cast.filter.other">По пути</button>
+        </div>
+
+        <div class="cast-layout reveal" data-delay="80">
+          <div class="cast-roster" id="cast-roster" role="listbox" aria-label="Список персонажей"></div>
+          <article class="cast-stage glass-card" id="cast-stage" aria-live="polite"></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SYSTEMS & UNDER THE HOOD -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow" data-i18n="features.eyebrow">03 / СИСТЕМЫ И «ПОД КАПОТОМ»</div>
+          <h2 class="section-title" data-i18n="features.title">Серьёзный движок для несерьёзных приключений</h2>
+          <p class="section-subtitle" data-i18n="features.subtitle">
+            За самоиронией и мемами скрыта полноценная техническая база: пробуй интерактивные элементы прямо в карточках.
+          </p>
+        </div>
 
         <div class="bento-grid">
-          <article class="feature-card feature-card--wide reveal" data-delay="60">
+          <!-- Card 1: Cross-platform -->
+          <article class="feature-card feature-card--wide reveal" data-delay="40">
             <div class="feature-head">
               <span class="feature-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none">
                   <rect x="3" y="4" width="13" height="10" rx="2" stroke="currentColor" stroke-width="1.5" />
-                  <path d="M7 18h5M9.5 14v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-                  <rect x="15" y="9" width="6" height="11" rx="1.5" stroke="currentColor" stroke-width="1.5" />
+                  <path d="M7 18h5M10 14v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                  <rect x="17" y="8" width="4.5" height="11" rx="1.2" stroke="currentColor" stroke-width="1.5" />
                 </svg>
               </span>
               <span class="feature-tag">PC · ANDROID · GLES</span>
             </div>
             <h3 class="feature-title" data-i18n="f1.title">Единая кодовая база под ПК и Android</h3>
             <p class="feature-desc" data-i18n="f1.desc">
-              Альбомный интерфейс 1920×1080 адаптирован как под мышь и клавиатуру, так и под сенсорное управление. Шейдеры оптимизированы под OpenGL ES, а графика интерфейса синхронизируется между десктопным и мобильным билдами.
+              Альбомный интерфейс 1920×1080 сразу проектируется под два билда: мышь и горячие клавиши на ПК, крупные сенсорные зоны и адаптивная вёрстка variant "small" на Android, плюс GLES-совместимые шейдеры.
             </p>
+            <div class="feature-interactive">
+              <div class="platform-toggle" role="group" aria-label="Предпросмотр платформы">
+                <button type="button" class="mini-pill is-active" data-platform-btn="pc">PC Build</button>
+                <button type="button" class="mini-pill" data-platform-btn="mobile">Android Touch</button>
+              </div>
+              <div class="platform-spec" id="platform-spec"></div>
+            </div>
           </article>
 
-          <article class="feature-card reveal" data-delay="120">
+          <!-- Card 2: Audio Pipeline -->
+          <article class="feature-card reveal" data-delay="90">
             <div class="feature-head">
               <span class="feature-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none">
-                  <path d="M4 13v-2m4 5V8m4 9V5m4 11V8m4 5v-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                  <path d="M4 10v4m4-7v10m4-12v14m4-10v6m4-4v2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
                 </svg>
               </span>
-              <span class="feature-tag">-16 / -24 LUFS</span>
+              <span class="feature-tag">-16 / -20 / -24 LUFS</span>
             </div>
             <h3 class="feature-title" data-i18n="f2.title">Единый звуковой пайплайн</h3>
             <p class="feature-desc" data-i18n="f2.desc">
-              Более сотни звуковых эффектов, бесшовных эмбиентов и музыкальных тем сведены по единому стандарту громкости для ровной и глубокой звуковой сцены.
+              Отобранные музыкальные треки без АП, 12 бесшовных эмбиентов и ~80 SFX сведены по стандарту громкости, чтобы диалоги, пуши и ночные сцены звучали ровно.
             </p>
+            <div class="feature-interactive">
+              <button type="button" class="mini-action-btn" id="jump-audio-btn">
+                <span aria-hidden="true">♪</span>
+                <span data-i18n="f2.cta">Послушать в Sound Deck</span>
+              </button>
+            </div>
           </article>
 
-          <article class="feature-card reveal" data-delay="160">
+          <!-- Card 3: Interactive mechanics & shaders -->
+          <article class="feature-card reveal" data-delay="140">
             <div class="feature-head">
               <span class="feature-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none">
-                  <path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                  <path d="M12 3l1.9 4.7L18.8 9l-4.9 1.3L12 15l-1.9-4.7L5.2 9l4.9-1.3L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                  <path d="M5 18l1.2 2.5L9 21l-2.8.5L5 24" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.6" />
                 </svg>
               </span>
               <span class="feature-tag">CUSTOM SYSTEMS</span>
             </div>
-            <h3 class="feature-title" data-i18n="f3.title">Интерактивные механики и шейдеры</h3>
+            <h3 class="feature-title" data-i18n="f3.title">Механики, шейдеры и мини-игры</h3>
             <p class="feature-desc" data-i18n="f3.desc">
-              Помимо классического чтения, в новеллу вплетены 2D-физика, нестандартные мини-игры, динамические текстовые эффекты, визуальные трансформации интерфейса и управление откатом времени.
+              2D-физика, три неожиданные мини-игры внутри сюжета, динамические эффекты текста и встряска интерфейса — всё без спойлеров заранее.
             </p>
+            <div class="feature-interactive">
+              <div class="shader-demo-box">
+                <button type="button" class="mini-pill" id="bes-shader-btn" aria-pressed="true">
+                  <span data-i18n="f3.shaderBtn">Шейдер {bes}</span>
+                </button>
+                <span class="shader-quote">
+                  <span data-i18n="f3.quotePre">Кличка пса:</span>
+                  <strong class="bes-fire is-burning" id="bes-demo-word" data-i18n="f3.besWord">БЕС</strong>
+                </span>
+              </div>
+            </div>
           </article>
 
-          <article class="feature-card reveal" data-delay="200">
+          <!-- Card 4: Steam Achievements -->
+          <article class="feature-card reveal" data-delay="190">
             <div class="feature-head">
               <span class="feature-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none">
@@ -226,12 +472,25 @@
               </span>
               <span class="feature-tag">18 AWARDS</span>
             </div>
-            <h3 class="feature-title" data-i18n="f4.title">Встроенная система достижений</h3>
+            <h3 class="feature-title" data-i18n="f4.title">Достижения в стиле Steam</h3>
             <p class="feature-desc" data-i18n="f4.desc">
-              Собственная система оверлей-уведомлений с очередью тостов, отдельной звуковой дорожкой, историей открытий с отметками времени и экраном прогресса.
+              Собственный оверлей с очередью тостов, бликом, отдельным звуковым каналом и отметками времени: 14 открытых и 4 секретных ачивки.
             </p>
+            <div class="feature-interactive ach-preview-row">
+              <div class="ach-thumbs" aria-hidden="true">
+                <img src="./assets/img/achievements/ach-hungary.webp" alt="" width="36" height="36" />
+                <img src="./assets/img/achievements/ach-kotsyk.webp" alt="" width="36" height="36" />
+                <img src="./assets/img/achievements/ach-belous.webp" alt="" width="36" height="36" />
+                <img src="./assets/img/achievements/ach-locked.webp" alt="" width="36" height="36" />
+                <img src="./assets/img/achievements/ach-locked.webp" alt="" width="36" height="36" />
+              </div>
+              <button type="button" class="mini-action-btn" id="trigger-toast-btn" data-i18n="f4.cta">
+                Запустить пример тоста
+              </button>
+            </div>
           </article>
 
+          <!-- Card 5: Discord Rich Presence -->
           <article class="feature-card reveal" data-delay="240">
             <div class="feature-head">
               <span class="feature-icon" aria-hidden="true">
@@ -244,11 +503,22 @@
             </div>
             <h3 class="feature-title" data-i18n="f5.title">Асинхронный Discord Rich Presence</h3>
             <p class="feature-desc" data-i18n="f5.desc">
-              Нативная интеграция на базе IPC без сторонних зависимостей: работает в фоновом потоке на ПК, динамически отражает текущий этап и полностью изолирована от мобильной сборки.
+              Нативный IPC в фоновом потоке без сторонних библиотек: 22 динамических статуса по этапам сюжета на ПК и полная изоляция на Android.
             </p>
+            <div class="feature-interactive">
+              <div class="rpc-mockup">
+                <img src="./assets/img/pjk-logo.webp" alt="" class="rpc-icon" width="38" height="38" />
+                <div class="rpc-lines">
+                  <div class="rpc-app">PJK</div>
+                  <div class="rpc-detail" data-i18n="f5.rpcDetail">Выбирает канал в Discord</div>
+                  <div class="rpc-time" data-i18n="f5.rpcTime">Прошло 00:42</div>
+                </div>
+              </div>
+            </div>
           </article>
 
-          <article class="feature-card feature-card--wide reveal" data-delay="280">
+          <!-- Card 6: Special Modes -->
+          <article class="feature-card feature-card--wide reveal" data-delay="290">
             <div class="feature-head">
               <span class="feature-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none">
@@ -256,13 +526,249 @@
                   <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5" />
                 </svg>
               </span>
-              <span class="feature-tag" data-i18n="f6.tag">ACTIVE STAGE</span>
+              <span class="feature-tag">SPECIAL MODES</span>
             </div>
-            <h3 class="feature-title" data-i18n="f6.title">Текущий фокус разработки</h3>
+            <h3 class="feature-title" data-i18n="f6.title">Скрытые спецрежимы для самых стойких</h3>
             <p class="feature-desc" data-i18n="f6.desc">
-              Каркас сценария, звуковая архитектура, встроенные инструменты плейтеста и ключевые системы уже работают. Сейчас фокус смещён на замену временных фонов и спрайтов финальным артом, полировку баланса и подготовку тестовой Android-сборки.
+              В настройках спрятана пара абсурдных переключателей для тех, кому мало обычного чтения и хочется перегрузить концентрацию на 200%.
+            </p>
+            <div class="feature-interactive z-demo-row">
+              <button type="button" class="mini-pill" id="z-filter-btn" aria-pressed="false" data-i18n="f6.btn">
+                Тест «Секретного фильтра»
+              </button>
+              <p class="z-sample" id="z-sample-text" data-i18n="f6.sample">
+                «Кто идёт крестовым походом по Коцубынии?»
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: NOCTURNAL AUDIO DECK -->
+    <section class="section" id="audio">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow" data-i18n="audio.eyebrow">04 / ЗВУКОВАЯ КОМНАТА</div>
+          <h2 class="section-title" data-i18n="audio.title">Ночная аудиодека</h2>
+          <p class="section-subtitle" data-i18n="audio.subtitle">
+            Отобранные треки без авторских прав · сведены под игровой баланс громкости, чтобы держать нужное настроение ночью.
+          </p>
+        </div>
+
+        <div class="audio-deck glass-card reveal" data-delay="80">
+          <div class="audio-deck-top">
+            <div class="audio-now">
+              <div class="audio-visualizer" id="audio-visualizer" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div>
+                <div class="audio-now-kicker" data-i18n="audio.nowPlaying">СЕЙЧАС В ДЕКЕ</div>
+                <div class="audio-now-title" id="audio-track-title">Main Menu Theme</div>
+                <div class="audio-now-mood" id="audio-track-mood">Тема главного меню</div>
+              </div>
+            </div>
+
+            <div class="audio-controls">
+              <button type="button" class="deck-icon-btn" id="audio-prev" aria-label="Предыдущий трек" data-i18n-aria="audio.prevAria">⏮</button>
+              <button type="button" class="deck-play-btn" id="audio-play" aria-label="Воспроизвести или пауза" data-i18n-aria="audio.playAria">▶</button>
+              <button type="button" class="deck-icon-btn" id="audio-next" aria-label="Следующий трек" data-i18n-aria="audio.nextAria">⏭</button>
+            </div>
+          </div>
+
+          <div class="audio-seek-row">
+            <span class="audio-time" id="audio-current">0:00</span>
+            <input
+              type="range"
+              id="audio-seek"
+              class="audio-range"
+              min="0"
+              max="100"
+              value="0"
+              aria-label="Перемотка трека"
+              data-i18n-aria="audio.seekAria"
+            />
+            <span class="audio-time" id="audio-duration">0:00</span>
+
+            <div class="audio-volume-wrap">
+              <button type="button" class="deck-mute-btn" id="audio-mute" aria-label="Выключить или включить звук" data-i18n-aria="audio.muteAria">🔊</button>
+              <input
+                type="range"
+                id="audio-volume"
+                class="audio-range audio-range--vol"
+                min="0"
+                max="1"
+                step="0.02"
+                value="0.65"
+                aria-label="Громкость"
+                data-i18n-aria="audio.volAria"
+              />
+            </div>
+          </div>
+
+          <div class="audio-playlist" id="audio-playlist" role="list"></div>
+          <p class="audio-status-note" id="audio-status-note" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: PROGRESS & DEVLOG -->
+    <section class="section" id="progress">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow" data-i18n="progress.eyebrow">05 / ПРОГРЕСС И ДЕВЛОГ</div>
+          <h2 class="section-title" data-i18n="progress.title">Живой статус разработки</h2>
+          <p class="section-subtitle" data-i18n="progress.subtitle">
+            Реальная картина по ключевым модулям: что уже работает в сборках, а что сейчас дорисовывается.
+          </p>
+        </div>
+
+        <div class="progress-grid">
+          <div class="glass-card progress-bars-card reveal" data-delay="60">
+            <h3 class="subcard-title" data-i18n="progress.barsTitle">Готовность по направлениям</h3>
+
+            <div class="progress-list">
+              <div class="progress-item">
+                <div class="progress-meta">
+                  <span data-i18n="progress.p1">Сценарий и ветвление (11 концовок, 17 500+ строк)</span>
+                  <span class="progress-pct">95%</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" data-progress="95"></div></div>
+              </div>
+
+              <div class="progress-item">
+                <div class="progress-meta">
+                  <span data-i18n="progress.p2">Звуковой пайплайн и сведение (100+ ассетов, LUFS)</span>
+                  <span class="progress-pct">90%</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" data-progress="90"></div></div>
+              </div>
+
+              <div class="progress-item">
+                <div class="progress-meta">
+                  <span data-i18n="progress.p3">Системы, мини-игры, достижения и UI (ПК + Mobile)</span>
+                  <span class="progress-pct">95%</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" data-progress="95"></div></div>
+              </div>
+
+              <div class="progress-item">
+                <div class="progress-meta">
+                  <span data-i18n="progress.p4">Финальная графика (фоны, CG, спрайты Димы, редизайн иконок)</span>
+                  <span class="progress-pct">40%</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill progress-fill--amber" data-progress="40"></div></div>
+              </div>
+
+              <div class="progress-item">
+                <div class="progress-meta">
+                  <span data-i18n="progress.p5">Сборки (3 Windows-плейтеста готовы, Android APK впереди)</span>
+                  <span class="progress-pct">70%</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" data-progress="70"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card devlog-card reveal" data-delay="120">
+            <h3 class="subcard-title" data-i18n="progress.devlogTitle">Последние вехи</h3>
+            <ul class="devlog-list">
+              <li class="devlog-item">
+                <span class="devlog-tag">PLAYTEST</span>
+                <div>
+                  <strong data-i18n="devlog.d1.title">Собраны 3 автономных Windows-плейтеста и встроенный фидбек-режим</strong>
+                  <p data-i18n="devlog.d1.desc">Комментирование любой реплики по F9/F10 с привязкой к файлу и строке.</p>
+                </div>
+              </li>
+              <li class="devlog-item">
+                <span class="devlog-tag">SYSTEMS</span>
+                <div>
+                  <strong data-i18n="devlog.d2.title">Оверлей достижений в стиле Steam (18 ачивок)</strong>
+                  <p data-i18n="devlog.d2.desc">Очередь тостов, отдельный аудиоканал, отметки времени и скрытые замки.</p>
+                </div>
+              </li>
+              <li class="devlog-item">
+                <span class="devlog-tag">MOBILE</span>
+                <div>
+                  <strong data-i18n="devlog.d3.title">Адаптация GUI и мини-игр под Android (touch / small)</strong>
+                  <p data-i18n="devlog.d3.desc">Синхронизация 34 ассетов темы, крупные тач-зоны и изоляция Discord RPC.</p>
+                </div>
+              </li>
+              <li class="devlog-item">
+                <span class="devlog-tag">AUDIO</span>
+                <div>
+                  <strong data-i18n="devlog.d4.title">Нормализация 100+ звуков, эмбиентов и треков</strong>
+                  <p data-i18n="devlog.d4.desc">Единый стандарт громкости -16 / -20 / -24 LUFS по всему проекту.</p>
+                </div>
+              </li>
+              <li class="devlog-item">
+                <span class="devlog-tag">SCRIPT</span>
+                <div>
+                  <strong data-i18n="devlog.d5.title">Основной каркас всех веток и 11 концовок</strong>
+                  <p data-i18n="devlog.d5.desc">Сейчас фокус смещён на замену фоновых и CG-плейсхолдеров финальным артом.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: PLAYTEST GUIDE FOR FRIENDS -->
+    <section class="section" id="playtest">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow" data-i18n="playtest.eyebrow">06 / ДЛЯ ПЛЕЙТЕСТЕРОВ</div>
+          <h2 class="section-title" data-i18n="playtest.title">Встроенный режим тестирования</h2>
+          <p class="section-subtitle" data-i18n="playtest.subtitle">
+            Если тебе прилетел тестовый билд в Discord или Telegram — не нужно скринить опечатки и кривые паузы вручную. Всё уже встроено в игру.
+          </p>
+        </div>
+
+        <div class="playtest-grid">
+          <article class="glass-card playtest-card reveal" data-delay="40">
+            <div class="keycap-row">
+              <kbd>F9</kbd>
+              <span class="keycap-or" data-i18n="playtest.or">или</span>
+              <span class="keycap-pill" data-i18n="playtest.hudBtn">+ Заметка</span>
+            </div>
+            <h3 class="playtest-card-title" data-i18n="playtest.c1.title">Быстрая заметка прямо в сцене</h3>
+            <p class="playtest-card-desc" data-i18n="playtest.c1.desc">
+              Открывает окно комментария на текущей реплике и само сохраняет файл, номер строки, сюжетную метку и контекст диалога.
             </p>
           </article>
+
+          <article class="glass-card playtest-card reveal" data-delay="100">
+            <div class="keycap-row">
+              <span class="keycap-pill" data-i18n="playtest.histBtn">История</span>
+              <span class="keycap-arrow" aria-hidden="true">→</span>
+              <span class="keycap-pill" data-i18n="playtest.noteBtn">Заметка</span>
+            </div>
+            <h3 class="playtest-card-title" data-i18n="playtest.c2.title">Привязка к прошедшим репликам</h3>
+            <p class="playtest-card-desc" data-i18n="playtest.c2.desc">
+              Пролистал диалог дальше? Открой экран «История» и нажми кнопку заметки напротив нужной фразы — привязка останется точной.
+            </p>
+          </article>
+
+          <article class="glass-card playtest-card reveal" data-delay="160">
+            <div class="keycap-row">
+              <kbd>F10</kbd>
+              <span class="keycap-or" data-i18n="playtest.or">или</span>
+              <span class="keycap-pill" data-i18n="playtest.listBtn">Заметки</span>
+            </div>
+            <h3 class="playtest-card-title" data-i18n="playtest.c3.title">6 категорий и экспорт отчёта</h3>
+            <p class="playtest-card-desc" data-i18n="playtest.c3.desc">
+              Текст, Опечатка, Звук, Графика, Баг или Идея. Заметки можно отфильтровать, скопировать одним кликом или забрать из <code>playtest_feedback.md</code>.
+            </p>
+          </article>
+        </div>
+
+        <div class="playtest-banner glass-card reveal" data-delay="200">
+          <span class="status-dot" aria-hidden="true"></span>
+          <p data-i18n="playtest.banner">
+            Закрытые Windows-плейтесты отдельных веток раздаются напрямую в нашем Discord / Telegram. На очереди — первая тестовая APK-сборка под Android.
+          </p>
         </div>
       </div>
     </section>
@@ -277,13 +783,26 @@
         <span class="footer-domain">noctaanye.xyz</span>
       </div>
 
+      <div class="footer-center">
+        <div class="secret-tracker-wrap">
+          <button
+            type="button"
+            class="secret-pill"
+            id="secret-counter-btn"
+            aria-expanded="false"
+            aria-controls="secret-hint-popover"
+          ></button>
+          <div class="secret-popover glass-card" id="secret-hint-popover" hidden></div>
+        </div>
+        <span class="footer-note" data-i18n="footer.note">Визуальная новелла · Ren'Py 8</span>
+      </div>
+
       <div class="footer-meta">
         <a
           href="https://github.com/MrMostliker"
           target="_blank"
           rel="noopener noreferrer"
           class="footer-link"
-          data-github-link
         >
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path
@@ -300,6 +819,9 @@
       </div>
     </div>
   </footer>
+
+  <!-- Steam-style overlay toast stack -->
+  <div class="steam-toast-stack" id="steam-toast-stack" aria-live="polite" aria-atomic="false"></div>
 
   <script type="module" src="./script.js"></script>
 </body>
