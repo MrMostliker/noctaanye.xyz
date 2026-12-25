@@ -611,10 +611,10 @@ const CHARACTERS = [
 
 const TRACKS = [
   {
-    src: "./assets/audio/main-menu-theme.m4a",
-    title: "Main Menu Theme",
-    moodRu: "Тема главного меню · ночная интроспекция",
-    moodEn: "Main menu theme · nocturnal introspection",
+    src: "./assets/audio/raindrops.mp3",
+    title: "Raindrops",
+    moodRu: "Главная тема меню · ночная дорога в Коцык",
+    moodEn: "Main menu theme · midnight road to Kotsyk",
   },
   {
     src: "./assets/audio/feeling-good.mp3",
@@ -623,10 +623,10 @@ const TRACKS = [
     moodEn: "Chill daytime & squad hangouts",
   },
   {
-    src: "./assets/audio/raindrops.mp3",
-    title: "Raindrops",
-    moodRu: "Дождливая дорога и меланхоличная пауза",
-    moodEn: "Rainy roads & melancholic pause",
+    src: "./assets/audio/trapped-in-dreams.mp3",
+    title: "Trapped in Dreams",
+    moodRu: "Ночная прогулка по Коцыку и тихие улицы",
+    moodEn: "Late-night walk through quiet Kotsyk streets",
   },
 ];
 
