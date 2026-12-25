@@ -7,7 +7,7 @@
   <title>PJK — Nocta Anye · 暗夜</title>
   <meta
     name="description"
-    content="PJK — визуальная новелла в разработке от Nocta Anye (暗夜). От завода в Венгрии до крестового похода по Коцубынии: 23 400+ строк, 11 концовок, 18 достижений, ПК и Android."
+    content="PJK v1.1 — визуальная новелла от Nocta Anye (暗夜). От завода в Венгрии до крестового похода по Коцубынии: 23 500+ строк, 11 концовок, 18 достижений, Windows и Android. Релиз 01.01.2027."
   />
 
   <meta property="og:type" content="website" />
@@ -85,6 +85,7 @@
         <a href="#cast" class="nav-link" data-i18n="nav.cast">Компания</a>
         <a href="#features" class="nav-link" data-i18n="nav.features">Системы</a>
         <a href="#progress" class="nav-link" data-i18n="nav.progress">Прогресс</a>
+        <a href="#download" class="nav-link" data-i18n="nav.download">Скачать</a>
         <a href="#playtest" class="nav-link" data-i18n="nav.playtest">Плейтест</a>
       </nav>
 
@@ -139,6 +140,7 @@
         <a href="#cast" class="mobile-nav-link" data-i18n="nav.cast">Компания</a>
         <a href="#features" class="mobile-nav-link" data-i18n="nav.features">Системы</a>
         <a href="#progress" class="mobile-nav-link" data-i18n="nav.progress">Прогресс</a>
+        <a href="#download" class="mobile-nav-link" data-i18n="nav.download">Скачать</a>
         <a href="#playtest" class="mobile-nav-link" data-i18n="nav.playtest">Плейтест</a>
         <a href="#audio" class="mobile-nav-link" data-i18n="nav.audio">Звуковая комната</a>
       </div>
@@ -154,7 +156,7 @@
         <div class="hero-copy">
           <div class="status-pill reveal" data-delay="0">
             <span class="status-dot" aria-hidden="true"></span>
-            <span data-i18n="hero.badge">В разработке · ПК и Android</span>
+            <span id="hero-status-text" data-i18n="hero.badge">Релиз v1.1 · 01.01.2027</span>
           </div>
 
           <div class="hero-eyebrow reveal" data-delay="60">
@@ -175,8 +177,8 @@
           </p>
 
           <div class="hero-actions reveal" data-delay="270">
-            <a href="#story" class="btn-primary">
-              <span data-i18n="hero.ctaPrimary">Завязка и мир</span>
+            <a href="#download" class="btn-primary">
+              <span data-i18n="hero.ctaDownload">Скачать v1.1</span>
               <span aria-hidden="true">↓</span>
             </a>
 
@@ -325,15 +327,15 @@
         </div>
 
         <!-- Metrics Grid -->
-        <div class="metrics-grid">
+        <div class="metrics-grid" id="metrics-grid">
           <article class="metric-card reveal" data-delay="40">
-            <div class="metric-value" data-count-target="23400" data-count-suffix="+" data-format="space">23 400+</div>
+            <div class="metric-value" data-count-target="23500" data-count-suffix="+" data-format="space">23 500+</div>
             <div class="metric-label" data-i18n="metrics.m1">Строк сценария и кода (33 .rpy)</div>
           </article>
 
           <article class="metric-card reveal" data-delay="100">
-            <div class="metric-value" data-count-target="142" data-count-suffix="" data-format="plain">142</div>
-            <div class="metric-label" data-i18n="metrics.m2">Сведённых аудиоассетов (-16 / -20 / -24 LUFS)</div>
+            <div class="metric-value" data-count-target="145" data-count-suffix="" data-format="plain">145</div>
+            <div class="metric-label" data-i18n="metrics.m2">Сведённых аудиофайлов (-16 / -20 / -24 LUFS)</div>
           </article>
 
           <article class="metric-card reveal" data-delay="160">
@@ -343,7 +345,7 @@
 
           <article class="metric-card reveal" data-delay="220">
             <div class="metric-value" data-count-target="2" data-count-suffix="" data-format="plain">2</div>
-            <div class="metric-label" data-i18n="metrics.m4">Платформы в одной базе: ПК и Android</div>
+            <div class="metric-label" data-i18n="metrics.m4">Готовые сборки: Windows и Android</div>
           </article>
         </div>
       </div>
@@ -628,85 +630,85 @@
           <div class="glass-card progress-bars-card reveal" data-delay="60">
             <h3 class="subcard-title" data-i18n="progress.barsTitle">Готовность по направлениям</h3>
 
-            <div class="progress-list">
+            <div class="progress-list" id="progress-list">
               <div class="progress-item">
                 <div class="progress-meta">
-                  <span data-i18n="progress.p1">Сценарий и ветвление (11 концовок, 23 400+ строк, ~32 200 слов)</span>
-                  <span class="progress-pct">98%</span>
+                  <span data-i18n="progress.p1">Сценарий и ветвление (11 концовок, 23 500+ строк, ~32 200 слов)</span>
+                  <span class="progress-pct">100%</span>
                 </div>
-                <div class="progress-track"><div class="progress-fill" data-progress="98"></div></div>
+                <div class="progress-track"><div class="progress-fill" data-progress="100"></div></div>
               </div>
 
               <div class="progress-item">
                 <div class="progress-meta">
-                  <span data-i18n="progress.p2">Звуковой пайплайн и сведение (142 ассета, бесшовные циклы, LUFS)</span>
-                  <span class="progress-pct">99%</span>
+                  <span data-i18n="progress.p2">Звуковой пайплайн и сведение (145 файлов, бесшовные циклы, LUFS)</span>
+                  <span class="progress-pct">100%</span>
                 </div>
-                <div class="progress-track"><div class="progress-fill" data-progress="99"></div></div>
+                <div class="progress-track"><div class="progress-fill" data-progress="100"></div></div>
               </div>
 
               <div class="progress-item">
                 <div class="progress-meta">
                   <span data-i18n="progress.p3">Системы, динамическое меню, мини-игры, титры и UI (ПК + Mobile)</span>
-                  <span class="progress-pct">99%</span>
+                  <span class="progress-pct">100%</span>
                 </div>
-                <div class="progress-track"><div class="progress-fill" data-progress="99"></div></div>
+                <div class="progress-track"><div class="progress-fill" data-progress="100"></div></div>
               </div>
 
               <div class="progress-item">
                 <div class="progress-meta">
-                  <span data-i18n="progress.p4">Финальная графика (80 фонов, 14 CG, 40 спрайтов + 7 NPC; остался 1 фон)</span>
-                  <span class="progress-pct">98%</span>
+                  <span data-i18n="progress.p4">Финальная графика (84 фона, 14 CG, 40 спрайтов + 7 NPC)</span>
+                  <span class="progress-pct">100%</span>
                 </div>
-                <div class="progress-track"><div class="progress-fill" data-progress="98"></div></div>
+                <div class="progress-track"><div class="progress-fill" data-progress="100"></div></div>
               </div>
 
               <div class="progress-item">
                 <div class="progress-meta">
-                  <span data-i18n="progress.p5">Сборки (3 Windows-плейтеста пройдены, Android APK на очереди)</span>
-                  <span class="progress-pct">75%</span>
+                  <span data-i18n="progress.p5">Релизные сборки v1.1 (Windows ZIP и Android APK проверены)</span>
+                  <span class="progress-pct">100%</span>
                 </div>
-                <div class="progress-track"><div class="progress-fill" data-progress="75"></div></div>
+                <div class="progress-track"><div class="progress-fill" data-progress="100"></div></div>
               </div>
             </div>
           </div>
 
           <div class="glass-card devlog-card reveal" data-delay="120">
             <h3 class="subcard-title" data-i18n="progress.devlogTitle">Последние вехи</h3>
-            <ul class="devlog-list">
+            <ul class="devlog-list" id="devlog-list">
+              <li class="devlog-item">
+                <span class="devlog-tag">RELEASE</span>
+                <div>
+                  <strong data-i18n="devlog.d1.title">Финальный релиз v1.1 готов — открытие 01.01.2027 в 00:00</strong>
+                  <p data-i18n="devlog.d1.desc">Проверены все 11 концовок, развилки, мини-игры и экраны меню на Windows-билде 1.1 и реальном Android-устройстве. Автопубликация в новогоднюю ночь.</p>
+                </div>
+              </li>
               <li class="devlog-item">
                 <span class="devlog-tag">ART</span>
                 <div>
-                  <strong data-i18n="devlog.d1.title">80 фонов, 14 CG (KS V1), все 40 спрайтов персонажей и 7 NPC — остался 1 фон</strong>
-                  <p data-i18n="devlog.d1.desc">Закрыты все спрайты персонажей (включая мемный спрайт Димы и апдейты Богдана/Артёма), фоны и CG в стиле Katawa Shoujo V1.</p>
+                  <strong data-i18n="devlog.d2.title">84 фона, 14 CG (KS V1), все 40 спрайтов персонажей и 7 NPC</strong>
+                  <p data-i18n="devlog.d2.desc">Закрыты все фоны (включая ночные дороги и финальную локацию), обновлены спрайты NPC и персонажей в едином стиле.</p>
                 </div>
               </li>
               <li class="devlog-item">
                 <span class="devlog-tag">UI / UX</span>
                 <div>
-                  <strong data-i18n="devlog.d2.title">Новое динамическое главное меню (13 тем) и титры в стиле Marvel</strong>
-                  <p data-i18n="devlog.d2.desc">Стартовое интро, Title Screen с параллаксом, пасхалка «Классическое меню» и 11 синхронизированных тем титров.</p>
+                  <strong data-i18n="devlog.d3.title">Динамическое главное меню (13 тем) и титры в стиле Marvel</strong>
+                  <p data-i18n="devlog.d3.desc">Стартовое интро, Title Screen с параллаксом, пасхалка «Классическое меню» и 11 синхронизированных тем титров.</p>
                 </div>
               </li>
               <li class="devlog-item">
                 <span class="devlog-tag">AUDIO</span>
                 <div>
-                  <strong data-i18n="devlog.d3.title">142 сведённых аудиоассета и бесшовные crossfade-циклы</strong>
-                  <p data-i18n="devlog.d3.desc">Все 17 эмбиентов и звуки погонь пересобраны с градиентным зацикливанием, подключены уникальные треки и эффекты всех веток.</p>
+                  <strong data-i18n="devlog.d4.title">145 сведённых аудиофайлов и бесшовные crossfade-циклы</strong>
+                  <p data-i18n="devlog.d4.desc">28 музыкальных тем, 17 бесшовных эмбиентов и 98 SFX (включая финальные эффекты переходов и тем сцен).</p>
                 </div>
               </li>
               <li class="devlog-item">
                 <span class="devlog-tag">SYSTEMS</span>
                 <div>
-                  <strong data-i18n="devlog.d4.title">Редизайн мини-игр (60 FPS GLES), Discord RPC и автосейв перед выбором</strong>
-                  <p data-i18n="devlog.d4.desc">Обновлённый интерфейс с иллюстрациями, защищённый слот перед каждым выбором и живой IPC.</p>
-                </div>
-              </li>
-              <li class="devlog-item">
-                <span class="devlog-tag">POLISH</span>
-                <div>
-                  <strong data-i18n="devlog.d5.title">Плейтест-полировка: правки рутов, мета-прожарка и переходы</strong>
-                  <p data-i18n="devlog.d5.desc">Закрыты плейтест-правки веток Богдана и Артёма, переписана мета-ветка «Вайбкод-Казино 777», проведена вычитка суржика и мобильной вёрстки.</p>
+                  <strong data-i18n="devlog.d5.title">Мини-игры 60 FPS GLES, Discord RPC и защита от случайного отката</strong>
+                  <p data-i18n="devlog.d5.desc">Полная упаковка ресурсов в .rpa, чистый релиз без dev-меню, адаптивные иконки Android и пережатые видео спецрежимов.</p>
                 </div>
               </li>
             </ul>
@@ -715,11 +717,130 @@
       </div>
     </section>
 
-    <!-- SECTION 6: PLAYTEST GUIDE FOR FRIENDS -->
+    <!-- SECTION 6: RELEASE v1.1 DOWNLOAD & NEW YEAR COUNTDOWN -->
+    <section class="section" id="download">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow" data-i18n="download.eyebrow">06 / РЕЛИЗ v1.1 · ЗАГРУЗКА</div>
+          <h2 class="section-title" data-i18n="download.title">Скачать PJK v1.1</h2>
+          <p class="section-subtitle" data-i18n="download.subtitle">
+            Полная версия для Windows и Android с прямой загрузкой с GitHub Releases и проверкой целостности SHA-256.
+          </p>
+        </div>
+
+        <div class="glass-card download-countdown reveal" id="release-countdown-card" data-delay="40">
+          <div class="download-countdown-head">
+            <span class="status-dot" id="release-status-dot" aria-hidden="true"></span>
+            <span class="download-countdown-label" id="release-countdown-label" data-i18n="download.countdownLabel">
+              Открытие загрузки: 1 января 2027, 00:00 (Киев / UTC+2)
+            </span>
+          </div>
+
+          <div class="countdown-grid" id="countdown-grid" aria-live="polite">
+            <div class="countdown-cell">
+              <span class="countdown-num" id="cd-days">00</span>
+              <span class="countdown-unit" data-i18n="download.days">дней</span>
+            </div>
+            <div class="countdown-cell">
+              <span class="countdown-num" id="cd-hours">00</span>
+              <span class="countdown-unit" data-i18n="download.hours">часов</span>
+            </div>
+            <div class="countdown-cell">
+              <span class="countdown-num" id="cd-minutes">00</span>
+              <span class="countdown-unit" data-i18n="download.minutes">минут</span>
+            </div>
+            <div class="countdown-cell">
+              <span class="countdown-num" id="cd-seconds">00</span>
+              <span class="countdown-unit" data-i18n="download.seconds">секунд</span>
+            </div>
+          </div>
+
+          <p class="download-status-note" id="release-status-note" data-i18n="download.lockedNote">
+            Архивы уже загружены в закрытый черновик и откроются автоматически в новогоднюю ночь — кнопки активируются сами без перезагрузки страницы.
+          </p>
+        </div>
+
+        <div class="download-grid">
+          <article class="glass-card download-card is-locked reveal" id="dl-win-card" data-delay="80">
+            <div class="download-card-head">
+              <div>
+                <div class="download-platform-tag">WINDOWS · 64-BIT</div>
+                <h3 class="download-card-title" data-i18n="download.win.title">Версия для ПК</h3>
+              </div>
+              <span class="download-size" id="dl-win-size">150 МБ · .zip</span>
+            </div>
+            <p class="download-card-desc" data-i18n="download.win.desc">
+              Чистый портативный архив без установщика — распакуй папку и запусти <code>PJK.exe</code>. Включены все ресурсы в <code>.rpa</code> и Discord Rich Presence.
+            </p>
+            <a
+              class="btn-primary download-btn"
+              id="dl-win-btn"
+              aria-disabled="true"
+              tabindex="-1"
+              rel="noopener noreferrer"
+            >
+              <span id="dl-win-btn-text" data-i18n="download.btnLocked">Откроется 01.01.2027</span>
+            </a>
+            <div class="sha-row">
+              <span class="sha-label">SHA-256</span>
+              <code class="sha-value" id="sha-win-val">0D30718F39ECFD511D58EC455C75FE5DF5EAE24BE52E2F02D90EFC386FE903A6</code>
+              <button type="button" class="sha-copy-btn" data-copy-sha="win" data-i18n="download.copySha">Копировать</button>
+            </div>
+          </article>
+
+          <article class="glass-card download-card is-locked reveal" id="dl-apk-card" data-delay="140">
+            <div class="download-card-head">
+              <div>
+                <div class="download-platform-tag">ANDROID · APK</div>
+                <h3 class="download-card-title" data-i18n="download.apk.title">Версия для Android</h3>
+              </div>
+              <span class="download-size" id="dl-apk-size">175 МБ · .apk</span>
+            </div>
+            <p class="download-card-desc" data-i18n="download.apk.desc">
+              Подписанный релизный APK с альбомной вёрсткой <code>variant "small"</code>, крупными тач-кнопками и GLES-шейдерами.
+            </p>
+            <a
+              class="btn-primary download-btn"
+              id="dl-apk-btn"
+              aria-disabled="true"
+              tabindex="-1"
+              rel="noopener noreferrer"
+            >
+              <span id="dl-apk-btn-text" data-i18n="download.btnLocked">Откроется 01.01.2027</span>
+            </a>
+            <div class="sha-row">
+              <span class="sha-label">SHA-256</span>
+              <code class="sha-value" id="sha-apk-val">E8831E817A86795F6BD2829010E2A1E11715C9406D7065B4532C5E850049E214</code>
+              <button type="button" class="sha-copy-btn" data-copy-sha="apk" data-i18n="download.copySha">Копировать</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="glass-card download-notes reveal" data-delay="180">
+          <h3 class="subcard-title" data-i18n="download.notes.title">Безопасность и установка</h3>
+          <div class="download-notes-grid">
+            <div>
+              <strong data-i18n="download.notes.winTitle">Windows SmartScreen</strong>
+              <p data-i18n="download.notes.winDesc">
+                Это чистый <code>.zip</code> с движком Ren'Py 8.5.3 (без самораспаковывающихся установщиков). У нового инди-файла нет платной цифровой подписи, поэтому Windows может показать синее окно SmartScreen: нажми «Подробнее» → «Выполнить в любом случае».
+              </p>
+            </div>
+            <div>
+              <strong data-i18n="download.notes.apkTitle">Установка на Android</strong>
+              <p data-i18n="download.notes.apkDesc">
+                APK подписан релизным ключом. При установке вне Google Play система попросит разрешить установку из этого источника (браузера или проводника) — это стандартное поведение Android.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: PLAYTEST GUIDE FOR FRIENDS -->
     <section class="section" id="playtest">
       <div class="container">
         <div class="section-header reveal">
-          <div class="section-eyebrow" data-i18n="playtest.eyebrow">06 / ДЛЯ ПЛЕЙТЕСТЕРОВ</div>
+          <div class="section-eyebrow" data-i18n="playtest.eyebrow">07 / ДЛЯ ПЛЕЙТЕСТЕРОВ</div>
           <h2 class="section-title" data-i18n="playtest.title">Встроенный режим тестирования</h2>
           <p class="section-subtitle" data-i18n="playtest.subtitle">
             Если тебе прилетел тестовый билд в Discord или Telegram — не нужно скринить опечатки и кривые паузы вручную. Всё уже встроено в игру.

@@ -1,3 +1,5 @@
+import { SITE_PROGRESS, RELEASE_CONFIG } from "./progress-data.js";
+
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const state = {
@@ -18,7 +20,7 @@ const state = {
 const I18N = {
   ru: {
     "meta.title": "PJK — Nocta Anye · 暗夜",
-    "meta.desc": "PJK — визуальная новелла в разработке от Nocta Anye (暗夜). От завода в Венгрии до крестового похода по Коцубынии: 23 400+ строк, 11 концовок, 18 достижений, ПК и Android.",
+    "meta.desc": SITE_PROGRESS.meta.ru.desc,
     skip: "Перейти к содержимому",
     "brand.moonAria": "Ночной знак Nocta Anye",
     "nav.aria": "Основная навигация",
@@ -26,6 +28,7 @@ const I18N = {
     "nav.cast": "Компания",
     "nav.features": "Системы",
     "nav.progress": "Прогресс",
+    "nav.download": "Скачать",
     "nav.playtest": "Плейтест",
     "nav.audio": "Звуковая комната",
     "nav.toggleAria": "Открыть меню",
@@ -33,11 +36,13 @@ const I18N = {
     "audio.headerAria": "Включить или поставить на паузу музыку",
     "audio.headerLabel": "Звук",
     "audio.headerPlaying": "Играет",
-    "hero.badge": "В разработке · ПК и Android",
+    "hero.badge": "Релиз v1.1 · 01.01.2027",
+    "hero.badgeLive": "Релиз v1.1 доступен · ПК и Android",
     "hero.eyebrow": "ВИЗУАЛЬНАЯ НОВЕЛЛА · REN'PY 8.5 · КОЦЫК & ЧЕРНИГОВ",
     "hero.tagline": "От сломанного станка в Венгрии до крестового похода по Коцубынии",
     "hero.lead": "История компании из Коцыка на стыке атмосферного slice-of-life, суржика, абсурда и внезапной тревоги. Сделана в шутку для друзей — но на серьёзном кроссплатформенном движке и без единого спойлера.",
     "hero.ctaPrimary": "Завязка и мир",
+    "hero.ctaDownload": "Скачать v1.1",
     "hero.ctaAudio": "Слушать тему",
     "hero.ctaAudioPause": "Пауза темы",
     "hero.by": "от",
@@ -66,10 +71,6 @@ const I18N = {
     "fork.bottom.tab": "Гоблинская пещера",
     "fork.membersLabel": "Участники канала",
     "fork.goCast": "Смотреть досье канала ↓",
-    "metrics.m1": "Строк сценария и кода (33 .rpy)",
-    "metrics.m2": "Сведённых аудиоассетов (-16 / -20 / -24 LUFS)",
-    "metrics.m3": "Концовок и 18 достижений (4 скрытых)",
-    "metrics.m4": "Платформы в одной базе: ПК и Android",
     "cast.eyebrow": "02 / КОМПАНИЯ",
     "cast.title": "Те, кого ты раньше слышал только в Discord",
     "cast.subtitle": "Бесспойлерные досье ключевых лиц с готовыми игровыми спрайтами. У некоторых образ ещё дорисовывается — но характеры давно вписаны в код.",
@@ -86,7 +87,7 @@ const I18N = {
     "f1.pcSpec": "1920×1080 · Горячие клавиши F9/F10 · Нативный Discord IPC активен",
     "f1.mobileSpec": "variant 'small' · Тач-кнопки от 60–75 px · GLES-шейдеры · IPC изолирован",
     "f2.title": "Единый звуковой пайплайн",
-    "f2.desc": "27+ музыкальных тем и титров, 17 бесшовных crossfade-эмбиентов и 96 SFX сведены по стандарту громкости, чтобы диалоги, пуши и ночные сцены звучали ровно.",
+    "f2.desc": SITE_PROGRESS.audioCardDesc.ru,
     "f2.cta": "Послушать в Sound Deck",
     "f3.title": "Механики, шейдеры и мини-игры",
     "f3.desc": "2D-физика, три неожиданные мини-игры внутри сюжета, динамические эффекты текста и встряска интерфейса — всё без спойлеров заранее.",
@@ -120,23 +121,35 @@ const I18N = {
     "progress.title": "Живой статус разработки",
     "progress.subtitle": "Реальная картина по ключевым модулям: что уже работает в сборках, а что сейчас дорисовывается.",
     "progress.barsTitle": "Готовность по направлениям",
-    "progress.p1": "Сценарий и ветвление (11 концовок, 23 400+ строк, ~32 200 слов)",
-    "progress.p2": "Звуковой пайплайн и сведение (142 ассета, бесшовные циклы, LUFS)",
-    "progress.p3": "Системы, динамическое меню, мини-игры, титры и UI (ПК + Mobile)",
-    "progress.p4": "Финальная графика (80 фонов, 14 CG, 40 спрайтов + 7 NPC; остался 1 фон)",
-    "progress.p5": "Сборки (3 Windows-плейтеста пройдены, Android APK на очереди)",
     "progress.devlogTitle": "Последние вехи",
-    "devlog.d1.title": "80 фонов, 14 CG (KS V1), все 40 спрайтов персонажей и 7 NPC — остался 1 фон",
-    "devlog.d1.desc": "Закрыты все спрайты персонажей (включая мемный спрайт Димы и апдейты Богдана/Артёма), фоны и CG в стиле Katawa Shoujo V1.",
-    "devlog.d2.title": "Новое динамическое главное меню (13 тем) и титры в стиле Marvel",
-    "devlog.d2.desc": "Стартовое интро, Title Screen с параллаксом, пасхалка «Классическое меню» и 11 синхронизированных тем титров.",
-    "devlog.d3.title": "142 сведённых аудиоассета и бесшовные crossfade-циклы",
-    "devlog.d3.desc": "Все 17 эмбиентов и звуки погонь пересобраны с градиентным зацикливанием, подключены уникальные треки и эффекты всех веток.",
-    "devlog.d4.title": "Редизайн мини-игр (60 FPS GLES), Discord RPC и автосейв перед выбором",
-    "devlog.d4.desc": "Обновлённый интерфейс с иллюстрациями, защищённый слот перед каждым выбором и живой IPC.",
-    "devlog.d5.title": "Плейтест-полировка: правки рутов, мета-прожарка и переходы",
-    "devlog.d5.desc": "Закрыты плейтест-правки веток Богдана и Артёма, переписана мета-ветка «Вайбкод-Казино 777», проведена вычитка суржика и мобильной вёрстки.",
-    "playtest.eyebrow": "06 / ДЛЯ ПЛЕЙТЕСТЕРОВ",
+    "download.eyebrow": "06 / РЕЛИЗ v1.1 · ЗАГРУЗКА",
+    "download.title": "Скачать PJK v1.1",
+    "download.subtitle": "Полная версия для Windows и Android с прямой загрузкой с GitHub Releases и проверкой целостности SHA-256.",
+    "download.countdownLabel": "Открытие загрузки: 1 января 2027, 00:00 (Киев / UTC+2)",
+    "download.countdownLive": "Релиз v1.1 открыт — приятного прохождения!",
+    "download.countdownPublishing": "Наступило время релиза — завершаем автопубликацию…",
+    "download.days": "дней",
+    "download.hours": "часов",
+    "download.minutes": "минут",
+    "download.seconds": "секунд",
+    "download.lockedNote": "Архивы уже загружены в закрытый черновик и откроются автоматически в новогоднюю ночь — кнопки активируются сами без перезагрузки страницы.",
+    "download.publishingNote": "GitHub Actions уже снимает статус черновика (обычно это занимает до 15 минут). Проверяем доступность каждые 30 секунд.",
+    "download.liveNote": "Оба билда доступны напрямую с CDN GitHub Releases. Если нужно — сверь SHA-256 под кнопкой.",
+    "download.win.title": "Версия для ПК",
+    "download.win.desc": "Чистый портативный архив без установщика — распакуй папку и запусти <code>PJK.exe</code>. Включены все ресурсы в <code>.rpa</code> и Discord Rich Presence.",
+    "download.apk.title": "Версия для Android",
+    "download.apk.desc": "Подписанный релизный APK с альбомной вёрсткой <code>variant \"small\"</code>, крупными тач-кнопками и GLES-шейдерами.",
+    "download.btnLocked": "Откроется 01.01.2027",
+    "download.btnWinLive": "Скачать для Windows (.zip)",
+    "download.btnApkLive": "Скачать для Android (.apk)",
+    "download.copySha": "Копировать",
+    "download.copiedSha": "Скопировано!",
+    "download.notes.title": "Безопасность и установка",
+    "download.notes.winTitle": "Windows SmartScreen",
+    "download.notes.winDesc": "Это чистый <code>.zip</code> с движком Ren'Py 8.5.3 (без самораспаковывающихся установщиков). У нового инди-файла нет платной цифровой подписи, поэтому Windows может показать синее окно SmartScreen: нажми «Подробнее» → «Выполнить в любом случае».",
+    "download.notes.apkTitle": "Установка на Android",
+    "download.notes.apkDesc": "APK подписан релизным ключом. При установке вне Google Play система попросит разрешить установку из этого источника (браузера или проводника) — это стандартное поведение Android.",
+    "playtest.eyebrow": "07 / ДЛЯ ПЛЕЙТЕСТЕРОВ",
     "playtest.title": "Встроенный режим тестирования",
     "playtest.subtitle": "Если тебе прилетел тестовый билд в Discord или Telegram — не нужно скринить опечатки и кривые паузы вручную. Всё уже встроено в игру.",
     "playtest.or": "или",
@@ -150,7 +163,7 @@ const I18N = {
     "playtest.c2.desc": "Пролистал диалог дальше? Открой экран «История» и нажми кнопку заметки напротив нужной фразы — привязка останется точной.",
     "playtest.c3.title": "6 категорий и экспорт отчёта",
     "playtest.c3.desc": "Текст, Опечатка, Звук, Графика, Баг или Идея. Заметки можно отфильтровать, скопировать одним кликом или забрать из <code>playtest_feedback.md</code>.",
-    "playtest.banner": "Закрытые Windows-плейтесты отдельных веток раздаются напрямую в нашем Discord / Telegram. На очереди — первая тестовая APK-сборка под Android.",
+    "playtest.banner": SITE_PROGRESS.playtestBanner.ru,
     "footer.note": "Визуальная новелла · Ren'Py 8",
     "secrets.pill": "Секреты сайта:",
     "secrets.popoverTitle": "Пасхалки страницы:",
@@ -167,7 +180,7 @@ const I18N = {
   },
   en: {
     "meta.title": "PJK — Nocta Anye · 暗夜",
-    "meta.desc": "PJK — a visual novel in development by Nocta Anye (暗夜). From a Hungarian factory press to a crusade across Kotsyk: 23,400+ lines, 11 endings, 18 achievements, PC & Android.",
+    "meta.desc": SITE_PROGRESS.meta.en.desc,
     skip: "Skip to content",
     "brand.moonAria": "Nocta Anye crescent emblem",
     "nav.aria": "Primary navigation",
@@ -175,6 +188,7 @@ const I18N = {
     "nav.cast": "Cast",
     "nav.features": "Systems",
     "nav.progress": "Progress",
+    "nav.download": "Download",
     "nav.playtest": "Playtest",
     "nav.audio": "Sound Deck",
     "nav.toggleAria": "Open navigation menu",
@@ -182,11 +196,13 @@ const I18N = {
     "audio.headerAria": "Toggle soundtrack playback",
     "audio.headerLabel": "Audio",
     "audio.headerPlaying": "Playing",
-    "hero.badge": "In Development · PC & Android",
+    "hero.badge": "Release v1.1 · Jan 1, 2027",
+    "hero.badgeLive": "Release v1.1 Live · PC & Android",
     "hero.eyebrow": "VISUAL NOVEL · REN'PY 8.5 · KOTSYK & CHERNIHIV",
     "hero.tagline": "From a broken factory press in Hungary to a midnight crusade across Kotsyk",
     "hero.lead": "A Kotsyk squad story blending atmospheric slice-of-life, surzhyk banter, absurdity, and sudden late-night tension. Built as a playful gift for friends — powered by a serious cross-platform engine with zero spoilers.",
     "hero.ctaPrimary": "Premise & World",
+    "hero.ctaDownload": "Download v1.1",
     "hero.ctaAudio": "Play Theme",
     "hero.ctaAudioPause": "Pause Theme",
     "hero.by": "by",
@@ -215,10 +231,6 @@ const I18N = {
     "fork.bottom.tab": "Goblin Cave",
     "fork.membersLabel": "Channel regulars",
     "fork.goCast": "Inspect channel cast ↓",
-    "metrics.m1": "Lines of script & logic (33 .rpy files)",
-    "metrics.m2": "Mastered audio assets (-16 / -20 / -24 LUFS)",
-    "metrics.m3": "Endings & 18 achievements (4 secret)",
-    "metrics.m4": "Target platforms in one codebase: PC & Android",
     "cast.eyebrow": "02 / THE CREW",
     "cast.title": "Voices you only knew from Discord",
     "cast.subtitle": "Spoiler-free dossiers with finished in-game sprites. One character is still on the easel — every personality is already wired into the script.",
@@ -235,7 +247,7 @@ const I18N = {
     "f1.pcSpec": "1920×1080 · F9/F10 Playtest Hotkeys · Native Discord IPC Active",
     "f1.mobileSpec": "variant 'small' · 60–75 px Touch Targets · GLES Shaders · IPC Isolated",
     "f2.title": "Unified Audio Pipeline",
-    "f2.desc": "27+ music & credits tracks, 17 seamless crossfade ambients, and 96 SFX mastered to consistent LUFS targets so dialogue, pings, and night scenes stay balanced.",
+    "f2.desc": SITE_PROGRESS.audioCardDesc.en,
     "f2.cta": "Listen in Sound Deck",
     "f3.title": "Mechanics, Shaders & Mini-Games",
     "f3.desc": "2D physics, three unexpected genre-bending mini-games woven into the routes, kinetic text shaders, and UI transformations — kept completely spoiler-free.",
@@ -269,23 +281,35 @@ const I18N = {
     "progress.title": "Live Development Status",
     "progress.subtitle": "An honest snapshot of the build: what already runs in playtests and what art is still being painted.",
     "progress.barsTitle": "Completion by Module",
-    "progress.p1": "Script & branching (11 endings, 23,400+ lines, ~32,200 words)",
-    "progress.p2": "Audio pipeline & mastering (142 assets, seamless loops, LUFS)",
-    "progress.p3": "Systems, dynamic menu, mini-games, credits & UI (PC + Mobile)",
-    "progress.p4": "Final artwork (80 BGs, 14 CGs, 40 sprites + 7 NPCs; 1 BG left)",
-    "progress.p5": "Builds (3 Windows playtests complete, Android APK up next)",
     "progress.devlogTitle": "Recent Milestones",
-    "devlog.d1.title": "80 BGs, 14 CGs (KS V1), all 40 character sprites & 7 NPCs — 1 BG left",
-    "devlog.d1.desc": "Every character sprite is now complete (including Dima's meme sprite and Bogdan/Artem playtest updates) alongside unified Katawa Shoujo V1 art.",
-    "devlog.d2.title": "Dynamic main menu (13 unlockable themes) & Marvel-style credits",
-    "devlog.d2.desc": "New intro sequence, parallax Title Screen, 'Classic Menu' easter egg, and 11 synced credits themes.",
-    "devlog.d3.title": "142 mastered audio assets & seamless crossfade loops",
-    "devlog.d3.desc": "All 17 ambients and chase sounds rebuilt with seamless gradient loops alongside route-specific music and SFX.",
-    "devlog.d4.title": "Mini-game visual overhaul (60 FPS GLES), Discord RPC & pre-choice autosave",
-    "devlog.d4.desc": "Illustrated UI overhaul, protected pre-choice save slot, and live native IPC.",
-    "devlog.d5.title": "Playtest polish: route passes, meta-roast & scene transitions",
-    "devlog.d5.desc": "Resolved Bogdan & Artem playtest notes, rewrote the 'VibeCode Casino 777' meta-branch, and polished surzhyk & mobile pacing.",
-    "playtest.eyebrow": "06 / FOR PLAYTESTERS",
+    "download.eyebrow": "06 / RELEASE v1.1 · DOWNLOAD",
+    "download.title": "Download PJK v1.1",
+    "download.subtitle": "Full release for Windows and Android hosted directly on GitHub Releases with SHA-256 checksums.",
+    "download.countdownLabel": "Unlocks on January 1, 2027 at 00:00 (Kyiv / UTC+2)",
+    "download.countdownLive": "Release v1.1 is live — enjoy the ride!",
+    "download.countdownPublishing": "Release time reached — finishing auto-publication…",
+    "download.days": "days",
+    "download.hours": "hours",
+    "download.minutes": "minutes",
+    "download.seconds": "seconds",
+    "download.lockedNote": "Both archives are already staged in a private draft release and unlock automatically on New Year's night — buttons activate live with no refresh needed.",
+    "download.publishingNote": "GitHub Actions is flipping the draft release live (usually takes up to 15 minutes). Rechecking automatically every 30 seconds.",
+    "download.liveNote": "Both builds are served straight from GitHub Releases CDN. Feel free to verify the SHA-256 hashes below.",
+    "download.win.title": "Windows Build (PC)",
+    "download.win.desc": "Clean portable archive with no installer — unzip the folder and launch <code>PJK.exe</code>. Includes packed <code>.rpa</code> assets and Discord Rich Presence.",
+    "download.apk.title": "Android Build (APK)",
+    "download.apk.desc": "Release-signed APK featuring landscape <code>variant \"small\"</code> layout, large touch targets, and GLES-safe shaders.",
+    "download.btnLocked": "Unlocks Jan 1, 2027",
+    "download.btnWinLive": "Download for Windows (.zip)",
+    "download.btnApkLive": "Download for Android (.apk)",
+    "download.copySha": "Copy",
+    "download.copiedSha": "Copied!",
+    "download.notes.title": "Security & Installation",
+    "download.notes.winTitle": "Windows SmartScreen",
+    "download.notes.winDesc": "This is a clean <code>.zip</code> powered by Ren'Py 8.5.3 (no self-extracting installer). Because a new indie build lacks a paid code-signing certificate, Windows may show a SmartScreen prompt: click \"More info\" → \"Run anyway\".",
+    "download.notes.apkTitle": "Installing on Android",
+    "download.notes.apkDesc": "The APK is signed with our release keystore. Installing outside Google Play triggers the standard Android prompt to allow installs from your browser or file manager.",
+    "playtest.eyebrow": "07 / FOR PLAYTESTERS",
     "playtest.title": "Built-In Playtest Mode",
     "playtest.subtitle": "Got a test build in Discord or Telegram? No need to screenshot typos or awkward pauses manually — feedback tools are wired right into the UI.",
     "playtest.or": "or",
@@ -299,7 +323,7 @@ const I18N = {
     "playtest.c2.desc": "Clicked too fast? Open the History screen and hit the note button next to any past line — exact source context is preserved.",
     "playtest.c3.title": "6 categories & instant export",
     "playtest.c3.desc": "Text, Typo, Audio, Art, Bug, or Idea. Filter notes, copy to clipboard in one click, or grab the exported <code>playtest_feedback.md</code>.",
-    "playtest.banner": "Private Windows playtests for individual routes are shared directly in Discord / Telegram. The first Android test APK is up next.",
+    "playtest.banner": SITE_PROGRESS.playtestBanner.en,
     "footer.note": "Visual Novel · Ren'Py 8",
     "secrets.pill": "Site secrets:",
     "secrets.popoverTitle": "Page Easter Eggs:",
@@ -1070,6 +1094,120 @@ function togglePlayPause() {
   }
 }
 
+function renderMetrics() {
+  const grid = document.getElementById("metrics-grid");
+  if (!grid) return;
+
+  if (!grid.dataset.hydrated) {
+    grid.innerHTML = "";
+    SITE_PROGRESS.metrics.forEach((item) => {
+      const card = document.createElement("article");
+      card.className = "metric-card reveal";
+      card.dataset.delay = String(item.delay);
+
+      const val = document.createElement("div");
+      val.className = "metric-value";
+      val.dataset.countTarget = String(item.target);
+      val.dataset.countSuffix = item.suffix;
+      val.dataset.format = item.format;
+      val.textContent = formatMetric(item.target, item.format, item.suffix);
+
+      const label = document.createElement("div");
+      label.className = "metric-label";
+      label.dataset.metricId = item.id;
+      label.textContent = state.lang === "ru" ? item.ru : item.en;
+
+      card.append(val, label);
+      grid.appendChild(card);
+    });
+    grid.dataset.hydrated = "true";
+    return;
+  }
+
+  SITE_PROGRESS.metrics.forEach((item) => {
+    const label = grid.querySelector(`[data-metric-id="${item.id}"]`);
+    if (label) label.textContent = state.lang === "ru" ? item.ru : item.en;
+  });
+}
+
+function renderProgressAndDevlog() {
+  const list = document.getElementById("progress-list");
+  if (list) {
+    if (!list.dataset.hydrated) {
+      list.innerHTML = "";
+      SITE_PROGRESS.bars.forEach((bar) => {
+        const item = document.createElement("div");
+        item.className = "progress-item";
+
+        const meta = document.createElement("div");
+        meta.className = "progress-meta";
+
+        const label = document.createElement("span");
+        label.dataset.barId = bar.id;
+        label.textContent = state.lang === "ru" ? bar.ru : bar.en;
+
+        const pct = document.createElement("span");
+        pct.className = "progress-pct";
+        pct.textContent = `${bar.pct}%`;
+
+        meta.append(label, pct);
+
+        const track = document.createElement("div");
+        track.className = "progress-track";
+        const fill = document.createElement("div");
+        fill.className = "progress-fill";
+        fill.dataset.progress = String(bar.pct);
+        track.appendChild(fill);
+
+        item.append(meta, track);
+        list.appendChild(item);
+      });
+      list.dataset.hydrated = "true";
+    } else {
+      SITE_PROGRESS.bars.forEach((bar) => {
+        const label = list.querySelector(`[data-bar-id="${bar.id}"]`);
+        if (label) label.textContent = state.lang === "ru" ? bar.ru : bar.en;
+      });
+    }
+  }
+
+  const devlog = document.getElementById("devlog-list");
+  if (devlog) {
+    if (!devlog.dataset.hydrated) {
+      devlog.innerHTML = "";
+      SITE_PROGRESS.devlog.forEach((entry) => {
+        const li = document.createElement("li");
+        li.className = "devlog-item";
+
+        const tag = document.createElement("span");
+        tag.className = "devlog-tag";
+        tag.textContent = entry.tag;
+
+        const body = document.createElement("div");
+        const title = document.createElement("strong");
+        title.dataset.devlogTitle = entry.id;
+        title.textContent = state.lang === "ru" ? entry.titleRu : entry.titleEn;
+
+        const desc = document.createElement("p");
+        desc.dataset.devlogDesc = entry.id;
+        desc.textContent = state.lang === "ru" ? entry.descRu : entry.descEn;
+
+        body.append(title, desc);
+        li.append(tag, body);
+        devlog.appendChild(li);
+      });
+      devlog.dataset.hydrated = "true";
+    } else {
+      SITE_PROGRESS.devlog.forEach((entry) => {
+        const title = devlog.querySelector(`[data-devlog-title="${entry.id}"]`);
+        const desc = devlog.querySelector(`[data-devlog-desc="${entry.id}"]`);
+        if (title) title.textContent = state.lang === "ru" ? entry.titleRu : entry.titleEn;
+        if (desc) desc.textContent = state.lang === "ru" ? entry.descRu : entry.descEn;
+      });
+    }
+  }
+}
+
 function applyLanguage(lang, animate = false) {
   state.lang = lang === "en" ? "en" : "ru";
   document.documentElement.lang = state.lang;
@@ -1092,7 +1230,13 @@ function applyLanguage(lang, animate = false) {
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.dataset.i18n;
     const val = t(key);
-    if (key === "hero.ping" || key === "playtest.c3.desc") {
+    if (
+      key === "hero.ping" ||
+      key === "playtest.c3.desc" ||
+      key === "download.win.desc" ||
+      key === "download.apk.desc" ||
+      key === "download.notes.winDesc"
+    ) {
       el.innerHTML = val;
     } else {
       el.textContent = val;
@@ -1103,12 +1247,15 @@ function applyLanguage(lang, animate = false) {
     el.setAttribute("aria-label", t(el.dataset.i18nAria));
   });
 
+  renderMetrics();
+  renderProgressAndDevlog();
   renderChannelFork();
   renderCast();
   renderPlatformSpec();
   renderShaderAndFilterDemos();
   renderAudioUI();
   renderSecretTracker();
+  renderReleaseUI();
 }
 
 function initInteractions() {
@@ -1142,7 +1289,9 @@ function initInteractions() {
   document.querySelectorAll(".fork-tab").forEach((tab) => {
     tab.addEventListener("click", () => {
       state.activeChannel = tab.dataset.channel;
-      renderChannelFork();
+      renderMetrics();
+  renderProgressAndDevlog();
+  renderChannelFork();
     });
   });
 
@@ -1449,7 +1598,199 @@ function initTwilightCanvas() {
   rafId = requestAnimationFrame(render);
 }
 
+const releaseState = {
+  mode: "locked", // "locked" | "publishing" | "live"
+  preview: new URLSearchParams(window.location.search).get("preview_release") === "1",
+  timerId: 0,
+  pollId: 0,
+  initialized: false,
+};
+
+function renderReleaseUI() {
+  const card = document.getElementById("release-countdown-card");
+  if (!card) return;
+
+  const isRu = state.lang === "ru";
+  const heroStatus = document.getElementById("hero-status-text");
+  const label = document.getElementById("release-countdown-label");
+  const grid = document.getElementById("countdown-grid");
+  const note = document.getElementById("release-status-note");
+
+  const winCard = document.getElementById("dl-win-card");
+  const apkCard = document.getElementById("dl-apk-card");
+  const winBtn = document.getElementById("dl-win-btn");
+  const apkBtn = document.getElementById("dl-apk-btn");
+  const winText = document.getElementById("dl-win-btn-text");
+  const apkText = document.getElementById("dl-apk-btn-text");
+  const winSize = document.getElementById("dl-win-size");
+  const apkSize = document.getElementById("dl-apk-size");
+
+  if (winSize) winSize.textContent = isRu ? RELEASE_CONFIG.windows.sizeRu : RELEASE_CONFIG.windows.sizeEn;
+  if (apkSize) apkSize.textContent = isRu ? RELEASE_CONFIG.android.sizeRu : RELEASE_CONFIG.android.sizeEn;
+
+  const isLive = releaseState.mode === "live";
+  const isPublishing = releaseState.mode === "publishing";
+
+  card.classList.toggle("is-live", isLive);
+  if (winCard) winCard.classList.toggle("is-locked", !isLive);
+  if (apkCard) apkCard.classList.toggle("is-locked", !isLive);
+
+  if (heroStatus) {
+    heroStatus.textContent = isLive ? t("hero.badgeLive") : t("hero.badge");
+  }
+
+  if (isLive) {
+    if (label) label.textContent = t("download.countdownLive");
+    if (grid) grid.hidden = true;
+    if (note) note.textContent = t("download.liveNote");
+
+    if (winBtn) {
+      winBtn.setAttribute("href", RELEASE_CONFIG.windows.url);
+      winBtn.setAttribute("download", RELEASE_CONFIG.windows.filename);
+      winBtn.setAttribute("aria-disabled", "false");
+      winBtn.removeAttribute("tabindex");
+    }
+    if (apkBtn) {
+      apkBtn.setAttribute("href", RELEASE_CONFIG.android.url);
+      apkBtn.setAttribute("download", RELEASE_CONFIG.android.filename);
+      apkBtn.setAttribute("aria-disabled", "false");
+      apkBtn.removeAttribute("tabindex");
+    }
+    if (winText) winText.textContent = t("download.btnWinLive");
+    if (apkText) apkText.textContent = t("download.btnApkLive");
+  } else {
+    if (label) label.textContent = isPublishing ? t("download.countdownPublishing") : t("download.countdownLabel");
+    if (grid) grid.hidden = isPublishing;
+    if (note) note.textContent = isPublishing ? t("download.publishingNote") : t("download.lockedNote");
+
+    if (winBtn) {
+      winBtn.removeAttribute("href");
+      winBtn.removeAttribute("download");
+      winBtn.setAttribute("aria-disabled", "true");
+      winBtn.setAttribute("tabindex", "-1");
+    }
+    if (apkBtn) {
+      apkBtn.removeAttribute("href");
+      apkBtn.removeAttribute("download");
+      apkBtn.setAttribute("aria-disabled", "true");
+      apkBtn.setAttribute("tabindex", "-1");
+    }
+    if (winText) winText.textContent = t("download.btnLocked");
+    if (apkText) apkText.textContent = t("download.btnLocked");
+  }
+}
+
+function initReleaseDownload() {
+  if (releaseState.initialized) return;
+  releaseState.initialized = true;
+
+  const unlockMs = Date.parse(RELEASE_CONFIG.unlockAtIso);
+  const cdDays = document.getElementById("cd-days");
+  const cdHours = document.getElementById("cd-hours");
+  const cdMinutes = document.getElementById("cd-minutes");
+  const cdSeconds = document.getElementById("cd-seconds");
+
+  // Copy SHA-256 handlers
+  document.querySelectorAll("[data-copy-sha]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const kind = btn.dataset.copySha;
+      const hash = kind === "apk" ? RELEASE_CONFIG.android.sha256 : RELEASE_CONFIG.windows.sha256;
+      try {
+        await navigator.clipboard.writeText(hash);
+        const orig = t("download.copySha");
+        btn.textContent = t("download.copiedSha");
+        window.setTimeout(() => {
+          btn.textContent = orig;
+        }, 1600);
+      } catch (_err) {
+        const valEl = document.getElementById(kind === "apk" ? "sha-apk-val" : "sha-win-val");
+        if (valEl) {
+          const range = document.createRange();
+          range.selectNodeContents(valEl);
+          const sel = window.getSelection();
+          if (sel) {
+            sel.removeAllRanges();
+            sel.addRange(range);
+          }
+        }
+      }
+    });
+  });
+
+  if (releaseState.preview) {
+    releaseState.mode = "live";
+    renderReleaseUI();
+    return;
+  }
+
+  const checkReleaseLive = async () => {
+    try {
+      const res = await fetch(RELEASE_CONFIG.apiUrl, { cache: "no-store" });
+      if (res.ok) {
+        const data = await res.json();
+        if (data && !data.draft) {
+          releaseState.mode = "live";
+          if (releaseState.pollId) window.clearInterval(releaseState.pollId);
+          renderReleaseUI();
+          return;
+        }
+      } else if (res.status !== 404 && Date.now() >= unlockMs + 20 * 60 * 1000) {
+        // Fallback for rate-limited shared IPs well after the scheduled unlock window
+        releaseState.mode = "live";
+        if (releaseState.pollId) window.clearInterval(releaseState.pollId);
+        renderReleaseUI();
+        return;
+      }
+    } catch (_err) {
+      if (Date.now() >= unlockMs + 20 * 60 * 1000) {
+        releaseState.mode = "live";
+        if (releaseState.pollId) window.clearInterval(releaseState.pollId);
+        renderReleaseUI();
+        return;
+      }
+    }
+
+    if (releaseState.mode !== "publishing") {
+      releaseState.mode = "publishing";
+      renderReleaseUI();
+    }
+  };
+
+  const updateCountdown = () => {
+    const diff = unlockMs - Date.now();
+    if (diff <= 0) {
+      if (releaseState.timerId) {
+        window.clearInterval(releaseState.timerId);
+        releaseState.timerId = 0;
+      }
+      checkReleaseLive();
+      if (!releaseState.pollId) {
+        releaseState.pollId = window.setInterval(checkReleaseLive, 30000);
+      }
+      return;
+    }
+
+    const totalSec = Math.floor(diff / 1000);
+    const days = Math.floor(totalSec / 86400);
+    const hours = Math.floor((totalSec % 86400) / 3600);
+    const minutes = Math.floor((totalSec % 3600) / 60);
+    const seconds = totalSec % 60;
+
+    if (cdDays) cdDays.textContent = String(days).padStart(2, "0");
+    if (cdHours) cdHours.textContent = String(hours).padStart(2, "0");
+    if (cdMinutes) cdMinutes.textContent = String(minutes).padStart(2, "0");
+    if (cdSeconds) cdSeconds.textContent = String(seconds).padStart(2, "0");
+  };
+
+  updateCountdown();
+  if (releaseState.mode === "locked") {
+    releaseState.timerId = window.setInterval(updateCountdown, 1000);
+  }
+  renderReleaseUI();
+}
+
 applyLanguage("ru", false);
+initReleaseDownload();
 initInteractions();
 initHeaderAndScrollProgress();
 initCardSpotlights();
