@@ -1,0 +1,54 @@
+name: Publish PJK v1.1 Release
+
+on:
+  schedule:
+    # 2026-12-31 22:00 UTC == 2027-01-01 00:00 UTC+2 (Kyiv New Year's night)
+    - cron: '0 22 31 12 *'
+    # Idempotent safety retries in case GitHub cron is delayed
+    - cron: '15 22 31 12 *'
+    - cron: '0 23 31 12 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TARGET_TAG: v1.1
+      # 2026-12-31T22:00:00Z (2027-01-01T00:00:00+02:00)
+      UNLOCK_EPOCH: "1798754400"
+    steps:
+      - name: Publish draft release when unlock time is reached
+        run: |
+          set -euo pipefail
+          NOW_EPOCH="$(date -u +%s)"
+          echo "Event: ${{ github.event_name }} | Now UTC epoch: ${NOW_EPOCH} | Unlock epoch: ${UNLOCK_EPOCH}"
+
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "${NOW_EPOCH}" -lt "${UNLOCK_EPOCH}" ]; then
+            echo "Not yet unlock time; skipping."
+            exit 0
+          fi
+
+          RELEASE_INFO="$(gh api "repos/${{ github.repository }}/releases" --paginate --jq '.[] | select(.tag_name == "v1.1") | "\(.id) \(.draft)"' | head -n 1)"
+
+          if [ -z "${RELEASE_INFO}" ]; then
+            echo "::error::Release with tag ${TARGET_TAG} not found."
+            exit 1
+          fi
+
+          read -r RELEASE_ID IS_DRAFT <<< "${RELEASE_INFO}"
+          echo "Found release ${TARGET_TAG}: id=${RELEASE_ID}, draft=${IS_DRAFT}"
+
+          if [ "${IS_DRAFT}" = "false" ]; then
+            echo "Release ${TARGET_TAG} is already published."
+            exit 0
+          fi
+
+          gh api -X PATCH "repos/${{ github.repository }}/releases/${RELEASE_ID}" \
+            -F draft=false \
+            -f make_latest=true
+
+          echo "Successfully published release ${TARGET_TAG}!"
